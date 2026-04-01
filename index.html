@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UFCD 6578 – Cuidados na Saúde Materna | Quiz Parte 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8547a;
+    --rose-light: #f9d0db;
+    --rose-dark: #c03060;
+    --teal: #2a9d8f;
+    --teal-light: #c8ede9;
+    --gold: #e9c46a;
+    --navy: #1a1a2e;
+    --cream: #fdf6f0;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --gray-light: #f3f4f6;
+    --correct: #16a34a;
+    --correct-bg: #dcfce7;
+    --wrong: #dc2626;
+    --wrong-bg: #fee2e2;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2a1a3e 40%, #c03060 100%);
+    color: white;
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  header h1 span { color: var(--gold); }
+  header p.subtitle {
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+  .header-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .hstat { text-align: center; }
+  .hstat-num { font-size: 1.8rem; font-weight: 800; color: var(--gold); display: block; }
+  .hstat-label { font-size: 0.75rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+  .progress-container {
+    background: white;
+    padding: 20px 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .progress-label { font-size: 0.85rem; font-weight: 700; color: var(--rose); white-space: nowrap; }
+  .progress-bar-wrap { flex: 1; min-width: 150px; background: var(--gray-light); border-radius: 50px; height: 10px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--rose-dark)); border-radius: 50px; transition: width 0.5s ease; width: 0%; }
+  .progress-score { font-size: 0.9rem; font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .progress-score span { color: var(--rose); }
+
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 48px 0 28px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--rose-light);
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+  .section-header p { font-size: 0.82rem; color: var(--gray); font-weight: 600; margin-top: 2px; }
+
+  .question-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .question-card.answered-correct { border-color: var(--correct); }
+  .question-card.answered-wrong { border-color: var(--wrong); }
+
+  .question-header { padding: 20px 24px 0; display: flex; align-items: flex-start; gap: 14px; }
+  .q-number {
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--rose-light);
+    color: var(--rose-dark);
+    border-radius: 50px;
+    padding: 2px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .question-text { font-size: 1rem; font-weight: 700; line-height: 1.5; color: var(--navy); }
+  .question-body { padding: 16px 24px 24px; }
+
+  .tf-options { display: flex; gap: 12px; margin-top: 14px; }
+  .tf-btn {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid var(--gray-light);
+    border-radius: 12px;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tf-btn:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-light); transform: translateY(-2px); }
+  .tf-btn.selected-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .tf-btn.selected-wrong { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+  .tf-btn.show-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .tf-btn:disabled { cursor: default; }
+
+  .mc-options { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .mc-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid var(--gray-light);
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    width: 100%;
+  }
+  .mc-option:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-light); transform: translateX(4px); }
+  .mc-option .opt-letter {
+    width: 28px; height: 28px;
+    background: var(--gray-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .mc-option:hover:not(:disabled) .opt-letter { background: var(--rose); color: white; }
+  .mc-option.selected-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .mc-option.selected-correct .opt-letter { background: var(--correct); color: white; }
+  .mc-option.selected-wrong { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+  .mc-option.selected-wrong .opt-letter { background: var(--wrong); color: white; }
+  .mc-option.show-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .mc-option.show-correct .opt-letter { background: var(--correct); color: white; }
+  .mc-option:disabled { cursor: default; }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .feedback-box.correct { background: var(--correct-bg); border-left: 4px solid var(--correct); }
+  .feedback-box.wrong { background: var(--wrong-bg); border-left: 4px solid var(--wrong); }
+  .feedback-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .feedback-box.correct .feedback-title { color: var(--correct); }
+  .feedback-box.wrong .feedback-title { color: var(--wrong); }
+  .feedback-text { font-size: 0.88rem; font-weight: 600; line-height: 1.55; color: var(--navy); }
+
+  .dev-textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 2px solid var(--gray-light);
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    color: var(--navy);
+    resize: vertical;
+    transition: border-color 0.2s;
+    margin-top: 14px;
+  }
+  .dev-textarea:focus { outline: none; border-color: var(--rose); }
+  .dev-hint { font-size: 0.78rem; color: var(--gray); margin-top: 6px; font-weight: 600; }
+
+  .model-answer {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 2px solid #7dd3fc;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .model-answer-title { font-size: 0.85rem; font-weight: 800; color: #0369a1; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .model-answer-text { font-size: 0.88rem; font-weight: 600; line-height: 1.6; color: var(--navy); }
+
+  .show-answer-btn {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .show-answer-btn:hover { background: #0369a1; transform: translateY(-2px); }
+
+  .check-btn {
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .check-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192,48,96,0.35); }
+  .check-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+  .dna-visual {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border: 2px dashed #86efac;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 14px 0;
+    text-align: center;
+  }
+  .cycle-visual {
+    background: linear-gradient(135deg, #fef9c3, #fef08a);
+    border: 2px dashed #fbbf24;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 14px 0;
+    text-align: center;
+  }
+  .fetal-visual {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 2px dashed #7dd3fc;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 14px 0;
+    text-align: center;
+  }
+  .anatomy-diagram {
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+    border: 2px dashed var(--rose-light);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 14px 0;
+    text-align: center;
+  }
+
+  .step-box {
+    background: #f0fdfa;
+    border: 2px solid #2a9d8f;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .input-q { flex: 1; padding: 10px 12px; border: 2px solid #2a9d8f; border-radius: 10px; font-size: 0.95rem; font-family: 'Nunito', sans-serif; }
+  .num { background: #2a9d8f; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+
+  #results-section {
+    display: none;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    padding: 48px 32px;
+    margin-top: 48px;
+    text-align: center;
+    border: 3px solid var(--rose-light);
+  }
+  .results-trophy { font-size: 4rem; margin-bottom: 16px; }
+  .results-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--navy); margin-bottom: 8px; }
+  .results-grade {
+    font-size: 5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; margin: 16px 0;
+  }
+  .results-subtitle { font-size: 1.1rem; font-weight: 700; color: var(--gray); margin-bottom: 24px; }
+  .results-stats { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 24px 0; }
+  .rstat { background: var(--gray-light); border-radius: 16px; padding: 20px 28px; min-width: 120px; }
+  .rstat-num { font-size: 2rem; font-weight: 900; color: var(--navy); display: block; }
+  .rstat-label { font-size: 0.78rem; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .rstat.correct .rstat-num { color: var(--correct); }
+  .rstat.wrong .rstat-num { color: var(--wrong); }
+  .result-message { background: var(--rose-light); border-radius: 14px; padding: 20px; font-size: 1rem; font-weight: 700; color: var(--rose-dark); margin: 20px 0; }
+  .restart-btn {
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white; border: none; border-radius: 14px; padding: 16px 36px;
+    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 12px; transition: all 0.2s;
+  }
+  .restart-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(192,48,96,0.4); }
+
+  .submit-all-wrap { text-align: center; margin-top: 48px; }
+  .submit-all-btn {
+    background: linear-gradient(135deg, var(--teal), #1a7a6e);
+    color: white; border: none; border-radius: 16px; padding: 20px 48px;
+    font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(42,157,143,0.3);
+  }
+  .submit-all-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(42,157,143,0.45); }
+
+  #back-to-top {
+    position: fixed; bottom: 32px; right: 32px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white; border: none; border-radius: 50%; width: 52px; height: 52px;
+    font-size: 1.3rem; cursor: pointer; box-shadow: 0 4px 20px rgba(192,48,96,0.4);
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+    z-index: 200; opacity: 0; pointer-events: none;
+  }
+  #back-to-top.visible { opacity: 1; pointer-events: all; }
+  #back-to-top:hover { transform: translateY(-4px); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  #toast {
+    position: fixed; bottom: 100px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy); color: white; padding: 12px 22px; border-radius: 50px;
+    font-size: 0.88rem; font-weight: 700; box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 300; white-space: nowrap; max-width: 90vw; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .clear-progress-btn {
+    background: none; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 12px;
+    font-family: 'Nunito', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--gray);
+    cursor: pointer; transition: all 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 4px;
+  }
+  .clear-progress-btn:hover { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+
+  @media (max-width: 768px) {
+    .header-stats { gap: 20px; }
+    .hstat-num { font-size: 1.4rem; }
+    .section-header h2 { font-size: 1.2rem; }
+    .results-stats { gap: 12px; }
+    .rstat { padding: 14px 18px; min-width: 90px; }
+  }
+  @media (max-width: 600px) {
+    header { padding: 36px 16px 44px; }
+    main { padding: 24px 12px 60px; }
+    .question-header { padding: 16px 16px 0; }
+    .question-body { padding: 12px 16px 20px; }
+    .tf-options { flex-direction: column; }
+    #back-to-top { bottom: 20px; right: 16px; }
+    .results-grade { font-size: 4rem; }
+    .progress-container { gap: 10px; padding: 14px 16px; }
+    .mc-option { font-size: 0.88rem; padding: 12px 12px; }
+    .submit-all-btn { padding: 16px 28px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Voltar ao topo">⬆</button>
+<header id="top">
+  <div class="header-badge">📚 IEFP · Técnico Auxiliar de Saúde</div>
+  <h1>UFCD 6578 <span>Cuidados na Saúde Materna</span></h1>
+  <p class="subtitle">Questionário interativo – Parte 2. Fisiologia do Parto, Cuidados à Puérpera, Complicações e Papel do TAS.</p>
+  <div class="header-stats">
+    <div class="hstat"><span class="hstat-num">88</span><span class="hstat-label">Questões</span></div>
+    <div class="hstat"><span class="hstat-num">6</span><span class="hstat-label">Módulos</span></div>
+    <div class="hstat"><span class="hstat-num">100%</span><span class="hstat-label">Interativo</span></div>
+  </div>
+</header>
+
+<div id="toast"></div>
+
+<div class="progress-container">
+  <span class="progress-label">📊 Progresso</span>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+  <span class="progress-score" id="progressScore">0/<span id="totalQ">0</span> respondidas</span>
+  <span class="progress-score" style="margin-left:8px;">✅ <span id="correctCount">0</span> certas &nbsp; ❌ <span id="wrongCount">0</span> erradas</span>
+  <button class="clear-progress-btn" onclick="clearProgress()" title="Apagar progresso e recomeçar">🗑️ Recomeçar</button>
+</div>
+
+<main>
+
+<!-- ===================== MÓDULO 1: FISIOLOGIA DO PARTO ===================== -->
+<div class="section-header">
+  <div class="section-icon">🤰</div>
+  <div>
+    <h2>Módulo 1 – A Fisiologia Normal do Parto</h2>
+    <p>Verdadeiro/Falso · Escolha Múltipla · Desenvolvimento</p>
+  </div>
+</div>
+
+<!-- Q1 TF -->
+<div class="question-card" id="q1">
+  <div class="question-header">
+    <div class="q-number">1</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O parto resulta do aumento progressivo da excitabilidade uterina, que ocorre devido a mudanças hormonais e mecânicas progressivas.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q1','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q1','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q1-fb"></div>
+  </div>
+</div>
+
+<!-- Q2 TF -->
+<div class="question-card" id="q2">
+  <div class="question-header">
+    <div class="q-number">2</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A progesterona aumenta a contratilidade uterina porque aumenta o número de junções comunicantes na musculatura do útero.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q2','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q2','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q2-fb"></div>
+  </div>
+</div>
+
+<!-- Q3 TF -->
+<div class="question-card" id="q3">
+  <div class="question-header">
+    <div class="q-number">3</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A partir do sétimo mês de gravidez ocorre um aumento na produção de estrogénios e uma ligeira diminuição na concentração de progesterona.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q3','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q3','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q3-fb"></div>
+  </div>
+</div>
+
+<!-- Q4 TF -->
+<div class="question-card" id="q4">
+  <div class="question-header">
+    <div class="q-number">4</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Durante os últimos meses de gravidez, a musculatura uterina diminui os recetores de occitocina, tornando-se menos sensível a esta hormona.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q4','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q4','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q4-fb"></div>
+  </div>
+</div>
+
+<!-- Q5 TF -->
+<div class="question-card" id="q5">
+  <div class="question-header">
+    <div class="q-number">5</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">As contrações do trabalho de parto ocorrem de forma contínua e ininterrupta, o que é benéfico para garantir a progressão do parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q5','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q5','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q5-fb"></div>
+  </div>
+</div>
+
+<!-- Q6 TF -->
+<div class="question-card" id="q6">
+  <div class="question-header">
+    <div class="q-number">6</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Em 95% dos nascimentos o bebé apresenta-se em posição cefálica, o que facilita a abertura do canal de parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q6','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q6','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q6-fb"></div>
+  </div>
+</div>
+
+<!-- Q7 TF -->
+<div class="question-card" id="q7">
+  <div class="question-header">
+    <div class="q-number">7</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O primeiro estadio do trabalho de parto (dilatação) tem a mesma duração numa primípara e numa multípara.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q7','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q7','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q7-fb"></div>
+  </div>
+</div>
+
+<!-- Q8 TF -->
+<div class="question-card" id="q8">
+  <div class="question-header">
+    <div class="q-number">8</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A episiotomia deve ser realizada por rotina em todos os partos vaginais para prevenir lacerações perineais.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q8','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q8','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q8-fb"></div>
+  </div>
+</div>
+
+<!-- Q9 TF -->
+<div class="question-card" id="q9">
+  <div class="question-header">
+    <div class="q-number">9</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Após as 4 semanas pós-parto, o útero retorna ao seu tamanho normal.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q9','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q9','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q9-fb"></div>
+  </div>
+</div>
+
+<!-- Q10 MC -->
+<div class="question-card" id="q10">
+  <div class="question-header">
+    <div class="q-number">10</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual das seguintes afirmações descreve corretamente o papel da occitocina no trabalho de parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q10','a')" data-opt="a"><span class="opt-letter">A</span>A occitocina é secretada pelo fígado e inibe as contrações uterinas durante o parto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q10','b')" data-opt="b"><span class="opt-letter">B</span>A occitocina é secretada em maior quantidade pela hipófise durante o parto, especialmente por reflexos gerados na dilatação do colo uterino.</button>
+      <button class="mc-option" onclick="checkMC(this,'q10','c')" data-opt="c"><span class="opt-letter">C</span>A occitocina é produzida apenas pelo feto e não influencia as contrações uterinas maternas.</button>
+      <button class="mc-option" onclick="checkMC(this,'q10','d')" data-opt="d"><span class="opt-letter">D</span>A occitocina diminui o número de recetores uterinos no final da gravidez, reduzindo a sensibilidade do útero.</button>
+    </div>
+    <div class="feedback-box" id="q10-fb"></div>
+  </div>
+</div>
+
+<!-- Q11 MC -->
+<div class="question-card" id="q11">
+  <div class="question-header">
+    <div class="q-number">11</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os sinais e sintomas que podem anteceder o trabalho de parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q11','a')" data-opt="a"><span class="opt-letter">A</span>Febre alta, vómitos intensos e diminuição dos movimentos fetais.</button>
+      <button class="mc-option" onclick="checkMC(this,'q11','b')" data-opt="b"><span class="opt-letter">B</span>Contrações de Braxton-Hicks, descida da apresentação, aumento da leucorreia, maior frequência urinária e saída do rolhão mucoso.</button>
+      <button class="mc-option" onclick="checkMC(this,'q11','c')" data-opt="c"><span class="opt-letter">C</span>Diminuição da pressão arterial, inchaço generalizado e ausência de contrações.</button>
+      <button class="mc-option" onclick="checkMC(this,'q11','d')" data-opt="d"><span class="opt-letter">D</span>Aumento repentino de peso, cessação dos movimentos fetais e hemorragia vaginal abundante.</button>
+    </div>
+    <div class="feedback-box" id="q11-fb"></div>
+  </div>
+</div>
+
+<!-- Q12 MC -->
+<div class="question-card" id="q12">
+  <div class="question-header">
+    <div class="q-number">12</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Como evoluem as contrações ao longo do trabalho de parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q12','a')" data-opt="a"><span class="opt-letter">A</span>Começam a cada 1-3 minutos e passam para intervalos de 30 minutos à medida que o parto progride.</button>
+      <button class="mc-option" onclick="checkMC(this,'q12','b')" data-opt="b"><span class="opt-letter">B</span>Iniciam a cada 30 minutos e, com a progressão do parto, passam a ocorrer a cada 1-3 minutos.</button>
+      <button class="mc-option" onclick="checkMC(this,'q12','c')" data-opt="c"><span class="opt-letter">C</span>Mantêm-se sempre com a mesma frequência e intensidade do início ao fim do parto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q12','d')" data-opt="d"><span class="opt-letter">D</span>Iniciam a cada 5 minutos e desaparecem completamente quando o colo dilata totalmente.</button>
+    </div>
+    <div class="feedback-box" id="q12-fb"></div>
+  </div>
+</div>
+
+<!-- Q13 MC -->
+<div class="question-card" id="q13">
+  <div class="question-header">
+    <div class="q-number">13</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">O terceiro estadio do trabalho de parto corresponde a:</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q13','a')" data-opt="a"><span class="opt-letter">A</span>A dilatação progressiva do colo uterino até estar totalmente aberto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q13','b')" data-opt="b"><span class="opt-letter">B</span>A expulsão do feto pelo canal de parto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q13','c')" data-opt="c"><span class="opt-letter">C</span>A separação e expulsão da placenta, que ocorre 10 a 45 minutos após o parto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q13','d')" data-opt="d"><span class="opt-letter">D</span>As primeiras 2 horas após a expulsão da placenta, com formação do globo de segurança de Pinard.</button>
+    </div>
+    <div class="feedback-box" id="q13-fb"></div>
+  </div>
+</div>
+
+<!-- Q14 MC -->
+<div class="question-card" id="q14">
+  <div class="question-header">
+    <div class="q-number">14</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">O globo de segurança de Pinard forma-se no quarto estadio do trabalho de parto. Qual é a sua função?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q14','a')" data-opt="a"><span class="opt-letter">A</span>Facilitar a expulsão da placenta através de contrações rítmicas do útero.</button>
+      <button class="mc-option" onclick="checkMC(this,'q14','b')" data-opt="b"><span class="opt-letter">B</span>Promover a hemostase através da contração permanente das fibras musculares uterinas em espiral à volta dos vasos sanguíneos.</button>
+      <button class="mc-option" onclick="checkMC(this,'q14','c')" data-opt="c"><span class="opt-letter">C</span>Estimular a produção de leite materno através da libertação de prolactina.</button>
+      <button class="mc-option" onclick="checkMC(this,'q14','d')" data-opt="d"><span class="opt-letter">D</span>Proteger o útero de infeções nas primeiras horas após o parto.</button>
+    </div>
+    <div class="feedback-box" id="q14-fb"></div>
+  </div>
+</div>
+
+<!-- Q15 MC -->
+<div class="question-card" id="q15">
+  <div class="question-header">
+    <div class="q-number">15</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual dos seguintes métodos NÃO é utilizado para avaliar a posição do feto durante o trabalho de parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q15','a')" data-opt="a"><span class="opt-letter">A</span>Manobras de Leopold.</button>
+      <button class="mc-option" onclick="checkMC(this,'q15','b')" data-opt="b"><span class="opt-letter">B</span>Toque vaginal.</button>
+      <button class="mc-option" onclick="checkMC(this,'q15','c')" data-opt="c"><span class="opt-letter">C</span>Análise sumária de urina com fita-teste.</button>
+      <button class="mc-option" onclick="checkMC(this,'q15','d')" data-opt="d"><span class="opt-letter">D</span>Auscultação cardíaca fetal e ecografia.</button>
+    </div>
+    <div class="feedback-box" id="q15-fb"></div>
+  </div>
+</div>
+
+<!-- Q16 DESENVOLVIMENTO -->
+
+<div class="question-card" id="q16">
+  <div class="question-header">
+    <div class="q-number">16</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Descreve os quatro estadios do trabalho de parto, indicando o nome, o que ocorre em cada um e a sua duração aproximada numa primípara.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Pensa na sequência lógica do parto — o que acontece ao colo do útero, depois ao bebé, depois à placenta, e nas primeiras horas a seguir. Para cada estadio, indica quanto tempo demora numa primípara.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q16')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q16-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        <strong>1º Estadio – Dilatação:</strong> Período de dilatação cervical progressiva até a abertura estar tão grande quanto a cabeça do feto. Dura 11-12 horas numa primípara (7-8 horas numa multípara).<br><br>
+        <strong>2º Estadio – Expulsão Fetal:</strong> Após a rotura das membranas, a cabeça do feto move-se para o canal de parto até à expulsão final. Dura cerca de 70 minutos numa primípara (30 minutos numa multípara).<br><br>
+        <strong>3º Estadio – Separação e Expulsão da Placenta:</strong> O útero continua a contrair-se, reduzindo de tamanho, provocando a separação e expulsão da placenta. Ocorre 10-45 minutos após o parto. Dura 10-15 minutos em ambas.<br><br>
+        <strong>4º Estadio – Puerpério Imediato:</strong> Primeiras 2 horas após a expulsão da placenta. Forma-se o globo de segurança de Pinard (contração permanente das fibras uterinas) que promove a hemostase. Dura 2 horas em ambas.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q17 DESENVOLVIMENTO -->
+<div class="question-card" id="q17">
+  <div class="question-header">
+    <div class="q-number">17</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Explica porque razão a dor no início do trabalho de parto é diferente da dor no segundo estadio.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Pensa em que estruturas estão a ser afetadas em cada momento e que tipo de fibras nervosas transmitem a dor — viscerais ou somáticas. Isso explica a diferença em localização e intensidade.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q17')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q17-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        <strong>Início do trabalho de parto:</strong> A dor deve-se principalmente à hipóxia do músculo uterino decorrente da compressão dos vasos sanguíneos pelas contrações. É transmitida por nervos sensoriais viscerais.<br><br>
+        <strong>Segundo estadio:</strong> A dor é muito mais intensa e deve-se à distensão do canal cervical, distensão perineal e distensão ou rutura de estruturas no canal vaginal. Esta dor é conduzida à medula espinal e ao cérebro por nervos somáticos (não viscerais), o que a torna mais localizada e intensa.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q83 MC -->
+<div class="question-card" id="q83">
+  <div class="question-header">
+    <div class="q-number">18</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os fatores hormonais de origem FETAL que contribuem para o aumento da contratilidade uterina próximo do termo da gravidez?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q83','a')" data-opt="a"><span class="opt-letter">A</span>Estrogénio materno, progesterona placentária e adrenalina materna</button>
+      <button class="mc-option" onclick="checkMC(this,'q83','b')" data-opt="b"><span class="opt-letter">B</span>Occitocina secretada pela hipófise fetal, cortisol pelas adrenais fetais e prostaglandinas pelas membranas fetais</button>
+      <button class="mc-option" onclick="checkMC(this,'q83','c')" data-opt="c"><span class="opt-letter">C</span>Insulina fetal, glucagina placentária e serotonina pelo hipotálamo fetal</button>
+      <button class="mc-option" onclick="checkMC(this,'q83','d')" data-opt="d"><span class="opt-letter">D</span>Progesterona fetal, occitocina materna e cortisol placentário</button>
+    </div>
+    <div class="feedback-box" id="q83-fb"></div>
+  </div>
+</div>
+
+<!-- Q84 TF -->
+<div class="question-card" id="q84">
+  <div class="question-header">
+    <div class="q-number">19</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A distensão da musculatura uterina pelos movimentos fetais e a distensão ou irritação do colo uterino são fatores mecânicos que aumentam a contratilidade uterina e favorecem o início do trabalho de parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q84','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q84','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q84-fb"></div>
+  </div>
+</div>
+
+<!-- Q60 TF -->
+<div class="question-card" id="q60">
+  <div class="question-header">
+    <div class="q-number">20</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A saída do rolhão mucoso, o aumento da frequência urinária e as contrações de Braxton-Hicks são sinais que podem anteceder o início do trabalho de parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q60','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q60','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q60-fb"></div>
+  </div>
+</div>
+
+<!-- Q61 MC -->
+<div class="question-card" id="q61">
+  <div class="question-header">
+    <div class="q-number">21</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual dos seguintes NÃO é um método utilizado para avaliar a posição do feto durante o trabalho de parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q61','a')" data-opt="a"><span class="opt-letter">A</span>Manobras de Leopold</button>
+      <button class="mc-option" onclick="checkMC(this,'q61','b')" data-opt="b"><span class="opt-letter">B</span>Toque vaginal</button>
+      <button class="mc-option" onclick="checkMC(this,'q61','c')" data-opt="c"><span class="opt-letter">C</span>Análise sumária de urina com fita-teste</button>
+      <button class="mc-option" onclick="checkMC(this,'q61','d')" data-opt="d"><span class="opt-letter">D</span>Auscultação cardíaca fetal</button>
+    </div>
+    <div class="feedback-box" id="q61-fb"></div>
+  </div>
+</div>
+
+<!-- Q62 TF -->
+<div class="question-card" id="q62">
+  <div class="question-header">
+    <div class="q-number">22</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A involução uterina após o parto completa-se em cerca de 4 a 5 semanas, com redução de 50% do peso uterino na primeira semana.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q62','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q62','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q62-fb"></div>
+  </div>
+</div>
+
+<!-- ===================== MÓDULO 2: TIPOS DE PARTO ===================== -->
+<div class="section-header">
+  <div class="section-icon">🏥</div>
+  <div>
+    <h2>Módulo 2 – Noções Gerais sobre Tipos de Parto</h2>
+    <p>Verdadeiro/Falso · Escolha Múltipla · Desenvolvimento</p>
+  </div>
+</div>
+
+<!-- Q18 TF -->
+<div class="question-card" id="q18">
+  <div class="question-header">
+    <div class="q-number">23</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O parto eutócico consiste na expulsão do feto por via vaginal, sem recurso a instrumentos cirúrgicos, ocorrendo apenas pela pressão que as paredes do útero exercem sobre o bebé.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q18','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q18','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q18-fb"></div>
+  </div>
+</div>
+
+<!-- Q19 TF -->
+<div class="question-card" id="q19">
+  <div class="question-header">
+    <div class="q-number">24</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O fórceps e a ventosa são utilizados nos mesmos casos clínicos e têm exatamente as mesmas indicações.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q19','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q19','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q19-fb"></div>
+  </div>
+</div>
+
+<!-- Q20 TF -->
+<div class="question-card" id="q20">
+  <div class="question-header">
+    <div class="q-number">25</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A cesariana é sempre a opção preferível quando a grávida assim o deseja, independentemente de existirem ou não indicações médicas.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q20','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q20','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q20-fb"></div>
+  </div>
+</div>
+
+<!-- Q21 MC -->
+<div class="question-card" id="q21">
+  <div class="question-header">
+    <div class="q-number">26</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual das seguintes situações constitui uma indicação MATERNA para cesariana?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q21','a')" data-opt="a"><span class="opt-letter">A</span>Falta de progressão da cabeça fetal no período expulsivo.</button>
+      <button class="mc-option" onclick="checkMC(this,'q21','b')" data-opt="b"><span class="opt-letter">B</span>Placenta prévia total.</button>
+      <button class="mc-option" onclick="checkMC(this,'q21','c')" data-opt="c"><span class="opt-letter">C</span>Sofrimento fetal com taquicardia.</button>
+      <button class="mc-option" onclick="checkMC(this,'q21','d')" data-opt="d"><span class="opt-letter">D</span>Prolapso do cordão umbilical.</button>
+    </div>
+    <div class="feedback-box" id="q21-fb"></div>
+  </div>
+</div>
+
+<!-- Q22 MC -->
+<div class="question-card" id="q22">
+  <div class="question-header">
+    <div class="q-number">27</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Um parto é considerado normal quando reúne várias características. Qual das seguintes NÃO é uma característica de um parto normal?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q22','a')" data-opt="a"><span class="opt-letter">A</span>Início espontâneo e de baixo risco durante todo o trabalho de parto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q22','b')" data-opt="b"><span class="opt-letter">B</span>Criança nasce espontaneamente em posição cefálica entre as 37 e 42 semanas.</button>
+      <button class="mc-option" onclick="checkMC(this,'q22','c')" data-opt="c"><span class="opt-letter">C</span>Necessidade de uso de fórceps ou ventosa para concluir o parto com segurança.</button>
+      <button class="mc-option" onclick="checkMC(this,'q22','d')" data-opt="d"><span class="opt-letter">D</span>Após o parto, mãe e bebé apresentam-se em boa condição.</button>
+    </div>
+    <div class="feedback-box" id="q22-fb"></div>
+  </div>
+</div>
+
+<!-- Q23 MC -->
+<div class="question-card" id="q23">
+  <div class="question-header">
+    <div class="q-number">28</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">A distocia define-se como:</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q23','a')" data-opt="a"><span class="opt-letter">A</span>O parto vaginal que ocorre sem qualquer intervenção médica ou instrumental.</button>
+      <button class="mc-option" onclick="checkMC(this,'q23','b')" data-opt="b"><span class="opt-letter">B</span>O parto prolongado, doloroso ou difícil devido a fatores mecânicos, força inadequada ou posição da mãe.</button>
+      <button class="mc-option" onclick="checkMC(this,'q23','c')" data-opt="c"><span class="opt-letter">C</span>A expulsão espontânea do feto antes das 37 semanas de gestação.</button>
+      <button class="mc-option" onclick="checkMC(this,'q23','d')" data-opt="d"><span class="opt-letter">D</span>A cesariana realizada por opção da grávida sem indicação médica específica.</button>
+    </div>
+    <div class="feedback-box" id="q23-fb"></div>
+  </div>
+</div>
+
+<!-- Q24 DESENVOLVIMENTO -->
+<div class="question-card" id="q24">
+  <div class="question-header">
+    <div class="q-number">29</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Indica três indicações para o uso de fórceps ou ventosa no parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Pensa nas situações em que o bebé não consegue avançar sozinho no canal de parto — pode ser por razões ligadas à mãe, ao bebé ou ao próprio trabalho de parto.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q24')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q24-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        Qualquer três das seguintes indicações:<br><br>
+        • Falta de progressão da cabeça no período expulsivo<br>
+        • Falta de contrações (insuficiente resposta aos occitócicos)<br>
+        • Resistência do canal de parto (cóccix, períneo)<br>
+        • Falta de colaboração da mãe (anestesia ou analgesia)<br>
+        • Sofrimento materno ou esgotamento<br>
+        • Doenças maternas (pneumopatias, cardiopatias, hipertensão)<br>
+        • Período expulsivo prolongado com cicatriz de cesariana anterior<br>
+        • Sofrimento fetal (taquicardia, bradicardia, arritmia, mecónio)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q63 MC -->
+<div class="question-card" id="q63">
+  <div class="question-header">
+    <div class="q-number">30</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual das seguintes afirmações descreve corretamente os critérios de um parto normal?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q63','a')" data-opt="a"><span class="opt-letter">A</span>Início espontâneo, posição cefálica, entre as 37-42 semanas, mãe e bebé em boa condição pós-parto</button>
+      <button class="mc-option" onclick="checkMC(this,'q63','b')" data-opt="b"><span class="opt-letter">B</span>Início induzido, posição pélvica, qualquer semana de gestação, com ou sem complicações</button>
+      <button class="mc-option" onclick="checkMC(this,'q63','c')" data-opt="c"><span class="opt-letter">C</span>Início espontâneo, posição pélvica, entre as 37-42 semanas, com recurso a fórceps</button>
+      <button class="mc-option" onclick="checkMC(this,'q63','d')" data-opt="d"><span class="opt-letter">D</span>Início induzido, posição cefálica, entre as 34-38 semanas, bebé em boa condição</button>
+    </div>
+    <div class="feedback-box" id="q63-fb"></div>
+  </div>
+</div>
+
+<!-- Q64 TF -->
+<div class="question-card" id="q64">
+  <div class="question-header">
+    <div class="q-number">31</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A hemorragia ante-parto, a desproporção feto-pélvis e a placenta prévia total são indicações maternas para cesariana.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q64','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q64','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q64-fb"></div>
+  </div>
+</div>
+
+<!-- Q65 MC -->
+<div class="question-card" id="q65">
+  <div class="question-header">
+    <div class="q-number">32</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual das seguintes situações é uma indicação FETAL para cesariana?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q65','a')" data-opt="a"><span class="opt-letter">A</span>Doença hipertensiva materna</button>
+      <button class="mc-option" onclick="checkMC(this,'q65','b')" data-opt="b"><span class="opt-letter">B</span>Neoplasia cervical</button>
+      <button class="mc-option" onclick="checkMC(this,'q65','c')" data-opt="c"><span class="opt-letter">C</span>Prolapso do cordão umbilical</button>
+      <button class="mc-option" onclick="checkMC(this,'q65','d')" data-opt="d"><span class="opt-letter">D</span>Abruptio placentar</button>
+    </div>
+    <div class="feedback-box" id="q65-fb"></div>
+  </div>
+</div>
+
+<!-- ===================== MÓDULO 3: AMBIENTE E EMOÇÕES ===================== -->
+<div class="section-header">
+  <div class="section-icon">💜</div>
+  <div>
+    <h2>Módulo 3 – Ambiente e Emoções durante o Parto</h2>
+    <p>Verdadeiro/Falso · Escolha Múltipla · Desenvolvimento</p>
+  </div>
+</div>
+
+<!-- Q25 TF -->
+<div class="question-card" id="q25">
+  <div class="question-header">
+    <div class="q-number">33</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A experiência do parto é igual para todas as mulheres e é determinada exclusivamente pelos procedimentos médicos realizados.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q25','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q25','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q25-fb"></div>
+  </div>
+</div>
+
+<!-- Q26 TF -->
+<div class="question-card" id="q26">
+  <div class="question-header">
+    <div class="q-number">34</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A qualidade da experiência do parto interfere no ajustamento emocional da mulher após o parto e na relação com o bebé e família.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q26','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q26','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q26-fb"></div>
+  </div>
+</div>
+
+<!-- Q27 MC -->
+<div class="question-card" id="q27">
+  <div class="question-header">
+    <div class="q-number">35</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual dos seguintes fatores está associado a uma vivência POSITIVA do parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q27','a')" data-opt="a"><span class="opt-letter">A</span>O parto demorado e difícil com múltiplas complicações do bebé.</button>
+      <button class="mc-option" onclick="checkMC(this,'q27','b')" data-opt="b"><span class="opt-letter">B</span>A má atenção da equipa de saúde e o sofrimento intenso durante o parto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q27','c')" data-opt="c"><span class="opt-letter">C</span>O alívio da dor, o contacto imediato com o filho e o apoio emocional do companheiro.</button>
+      <button class="mc-option" onclick="checkMC(this,'q27','d')" data-opt="d"><span class="opt-letter">D</span>A ausência de qualquer profissional de saúde durante o trabalho de parto.</button>
+    </div>
+    <div class="feedback-box" id="q27-fb"></div>
+  </div>
+</div>
+
+<!-- Q28 MC -->
+<div class="question-card" id="q28">
+  <div class="question-header">
+    <div class="q-number">36</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual é o papel do técnico de saúde na relação terapêutica com a parturiente, segundo o manual?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q28','a')" data-opt="a"><span class="opt-letter">A</span>Ver o corpo da mulher apenas como uma máquina biológica que executa o seu trabalho, centrando-se nos procedimentos técnicos.</button>
+      <button class="mc-option" onclick="checkMC(this,'q28','b')" data-opt="b"><span class="opt-letter">B</span>Ver a mulher como um todo, prestando cuidados físicos e emocionais, ouvindo-a, acompanhando-a e mostrando que não está sozinha.</button>
+      <button class="mc-option" onclick="checkMC(this,'q28','c')" data-opt="c"><span class="opt-letter">C</span>Manter distância profissional e evitar qualquer contacto físico ou emocional com a parturiente.</button>
+      <button class="mc-option" onclick="checkMC(this,'q28','d')" data-opt="d"><span class="opt-letter">D</span>Delegar todo o apoio emocional ao companheiro, focando-se exclusivamente nos parâmetros clínicos.</button>
+    </div>
+    <div class="feedback-box" id="q28-fb"></div>
+  </div>
+</div>
+
+<!-- Q29 DESENVOLVIMENTO -->
+<div class="question-card" id="q29">
+  <div class="question-header">
+    <div class="q-number">37</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Quais são os principais fatores que influenciam negativamente a experiência do parto? E quais os que contribuem para uma experiência positiva?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Considera o ambiente físico da sala de parto, o comportamento da equipa de saúde, o estado emocional da mulher e o papel do acompanhante. O que pode tornar este momento mais difícil ou mais tranquilo?</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q29')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q29-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        <strong>Fatores negativos:</strong><br>
+        • Sofrimento intenso no parto<br>
+        • Má atenção da equipa de saúde<br>
+        • Complicações do bebé<br>
+        • Parto demorado e/ou difícil<br>
+        • Rotatividade dos profissionais, ruído e luminosidade excessivos<br><br>
+        <strong>Fatores positivos:</strong><br>
+        • Cuidados de higiene adequados<br>
+        • Alívio eficaz da dor<br>
+        • Promoção da participação ativa da mulher<br>
+        • Contacto imediato com o filho após o nascimento (pele a pele)<br>
+        • Apoio emocional prestado pelo companheiro e equipa de saúde<br>
+        • Cursos de preparação para o parto e informação adequada
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q66 TF -->
+<div class="question-card" id="q66">
+  <div class="question-header">
+    <div class="q-number">38</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O puerpério divide-se em três períodos: imediato (primeiras 24h), precoce (até ao final da 1ª semana) e tardio (até ao final da 6ª semana).</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q66','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q66','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q66-fb"></div>
+  </div>
+</div>
+
+<!-- Q67 TF -->
+<div class="question-card" id="q67">
+  <div class="question-header">
+    <div class="q-number">39</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O puerpério pode desencadear desorganização interna e rutura de vínculos e de papéis, podendo mesmo resultar em depressão puerperal.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q67','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q67','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q67-fb"></div>
+  </div>
+</div>
+
+<!-- Q68 MC -->
+<div class="question-card" id="q68">
+  <div class="question-header">
+    <div class="q-number">40</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">De acordo com o manual, qual é o papel do técnico de saúde na relação com a parturiente durante o trabalho de parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q68','a')" data-opt="a"><span class="opt-letter">A</span>Executar procedimentos técnicos de forma eficiente, minimizando a interação verbal</button>
+      <button class="mc-option" onclick="checkMC(this,'q68','b')" data-opt="b"><span class="opt-letter">B</span>Ver a mulher como um todo, prestando cuidados físicos e emocionais, ouvindo-a e mostrando que não está sozinha</button>
+      <button class="mc-option" onclick="checkMC(this,'q68','c')" data-opt="c"><span class="opt-letter">C</span>Delegar os cuidados emocionais ao familiar acompanhante e focar-se nos cuidados físicos</button>
+      <button class="mc-option" onclick="checkMC(this,'q68','d')" data-opt="d"><span class="opt-letter">D</span>Reduzir a comunicação para não aumentar a ansiedade da parturiente</button>
+    </div>
+    <div class="feedback-box" id="q68-fb"></div>
+  </div>
+</div>
+
+<!-- ===================== MÓDULO 4: CUIDADOS À PUÉRPERA ===================== -->
+<div class="section-header">
+  <div class="section-icon">🍼</div>
+  <div>
+    <h2>Módulo 4 – Os Cuidados à Puérpera</h2>
+    <p>Verdadeiro/Falso · Escolha Múltipla · Desenvolvimento</p>
+  </div>
+</div>
+
+<!-- Q30 TF -->
+<div class="question-card" id="q30">
+  <div class="question-header">
+    <div class="q-number">41</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O puerpério é o período de 6 semanas após o parto, no qual ocorre uma regressão das alterações anatómicas e fisiológicas inerentes à gravidez.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q30','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q30','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q30-fb"></div>
+  </div>
+</div>
+
+<!-- Q31 TF -->
+<div class="question-card" id="q31">
+  <div class="question-header">
+    <div class="q-number">42</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Durante o período de lactação, o consumo moderado de bebidas alcoólicas é permitido, uma vez que o álcool não passa para o leite materno.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q31','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q31','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q31-fb"></div>
+  </div>
+</div>
+
+<!-- Q32 TF -->
+<div class="question-card" id="q32">
+  <div class="question-header">
+    <div class="q-number">43</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O levante após o parto deve ser incentivado entre a 6ª e a 12ª hora, sendo breve e acompanhado, com avaliação prévia da pressão arterial.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q32','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q32','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q32-fb"></div>
+  </div>
+</div>
+
+<!-- Q33 TF -->
+<div class="question-card" id="q33">
+  <div class="question-header">
+    <div class="q-number">44</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O leite materno tem composição constante ao longo do dia e ao longo da vida do bebé, não sofrendo qualquer variação.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q33','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q33','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q33-fb"></div>
+  </div>
+</div>
+
+<!-- Q34 TF -->
+<div class="question-card" id="q34">
+  <div class="question-header">
+    <div class="q-number">45</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A amamentação exclusiva é suficiente para satisfazer as necessidades nutricionais do bebé até aos 6 meses de idade.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q34','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q34','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q34-fb"></div>
+  </div>
+</div>
+
+<!-- Q35 TF -->
+<div class="question-card" id="q35">
+  <div class="question-header">
+    <div class="q-number">46</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A zona genital da puérpera deve ser mantida limpa e seca, com mudança frequente de pensos higiénicos e lavagem do períneo após cada micção e dejeção.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q35','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q35','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q35-fb"></div>
+  </div>
+</div>
+
+<!-- Q36 MC -->
+<div class="question-card" id="q36">
+  <div class="question-header">
+    <div class="q-number">47</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os três períodos em que se divide o puerpério e as suas durações?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q36','a')" data-opt="a"><span class="opt-letter">A</span>Imediato (primeiras 48h), precoce (até 2 semanas), tardio (até 3 meses).</button>
+      <button class="mc-option" onclick="checkMC(this,'q36','b')" data-opt="b"><span class="opt-letter">B</span>Imediato (primeiras 24h), precoce (até ao final da 1ª semana), tardio (até ao final da 6ª semana).</button>
+      <button class="mc-option" onclick="checkMC(this,'q36','c')" data-opt="c"><span class="opt-letter">C</span>Imediato (primeiras 2h), precoce (até 72h), tardio (até 4 semanas).</button>
+      <button class="mc-option" onclick="checkMC(this,'q36','d')" data-opt="d"><span class="opt-letter">D</span>Inicial (primeiras 6h), intermédio (até 2 semanas), final (até 2 meses).</button>
+    </div>
+    <div class="feedback-box" id="q36-fb"></div>
+  </div>
+</div>
+
+<!-- Q37 MC -->
+<div class="question-card" id="q37">
+  <div class="question-header">
+    <div class="q-number">48</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são as necessidades calóricas diárias recomendadas para a mulher que amamenta e como devem ser distribuídas?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q37','a')" data-opt="a"><span class="opt-letter">A</span>1800 Kcal diárias, repartidas por 3 refeições principais.</button>
+      <button class="mc-option" onclick="checkMC(this,'q37','b')" data-opt="b"><span class="opt-letter">B</span>2600 Kcal diárias, repartidas por 6 refeições, incluindo proteínas, hidratos de carbono de absorção lenta, gorduras, fibras e fruta.</button>
+      <button class="mc-option" onclick="checkMC(this,'q37','c')" data-opt="c"><span class="opt-letter">C</span>3500 Kcal diárias, repartidas por 5 refeições, com predominância de hidratos de carbono simples.</button>
+      <button class="mc-option" onclick="checkMC(this,'q37','d')" data-opt="d"><span class="opt-letter">D</span>2000 Kcal diárias, repartidas por 4 refeições, sem restrições alimentares específicas.</button>
+    </div>
+    <div class="feedback-box" id="q37-fb"></div>
+  </div>
+</div>
+
+<!-- Q38 MC -->
+<div class="question-card" id="q38">
+  <div class="question-header">
+    <div class="q-number">49</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os sinais de uma boa pega durante a amamentação?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q38','a')" data-opt="a"><span class="opt-letter">A</span>O bebé mama apenas no mamilo, os lábios estão virados para dentro e a mãe sente dor intensa.</button>
+      <button class="mc-option" onclick="checkMC(this,'q38','b')" data-opt="b"><span class="opt-letter">B</span>O queixo do bebé toca na mama, a boca está bem aberta com lábios virados para fora, e vê-se mais aréola acima da boca do bebé do que abaixo.</button>
+      <button class="mc-option" onclick="checkMC(this,'q38','c')" data-opt="c"><span class="opt-letter">C</span>A mama fica tensa e dura após a mamada, o bebé mama rapidamente e adormece em menos de 5 minutos.</button>
+      <button class="mc-option" onclick="checkMC(this,'q38','d')" data-opt="d"><span class="opt-letter">D</span>O bebé agarra apenas a aréola sem tocar no mamilo e a mãe não sente nenhuma sensação durante a mamada.</button>
+    </div>
+    <div class="feedback-box" id="q38-fb"></div>
+  </div>
+</div>
+
+<!-- Q39 MC -->
+<div class="question-card" id="q39">
+  <div class="question-header">
+    <div class="q-number">50</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual das seguintes afirmações sobre os cuidados com as mamas durante a amamentação está CORRETA?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q39','a')" data-opt="a"><span class="opt-letter">A</span>Deve usar-se sabão com pH alcalino na lavagem das mamas para eliminar as bactérias.</button>
+      <button class="mc-option" onclick="checkMC(this,'q39','b')" data-opt="b"><span class="opt-letter">B</span>Deve evitar-se o uso de soutien durante a amamentação para não comprimir os ductos lácteos.</button>
+      <button class="mc-option" onclick="checkMC(this,'q39','c')" data-opt="c"><span class="opt-letter">C</span>Deve usar-se um soutien ajustado com discos de proteção para manter os mamilos sem humidade e prevenir fissuras.</button>
+      <button class="mc-option" onclick="checkMC(this,'q39','d')" data-opt="d"><span class="opt-letter">D</span>A estimulação frequente do mamilo é recomendada para aumentar a produção de leite.</button>
+    </div>
+    <div class="feedback-box" id="q39-fb"></div>
+  </div>
+</div>
+
+<!-- Q40 MC -->
+<div class="question-card" id="q40">
+  <div class="question-header">
+    <div class="q-number">51</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual das seguintes vantagens da amamentação se aplica especificamente à MÃE?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q40','a')" data-opt="a"><span class="opt-letter">A</span>Previne o aparecimento de infeções gastrointestinais e respiratórias no bebé.</button>
+      <button class="mc-option" onclick="checkMC(this,'q40','b')" data-opt="b"><span class="opt-letter">B</span>Promove uma recuperação rápida após o parto e associa-se a menor risco de cancro da mama e do ovário.</button>
+      <button class="mc-option" onclick="checkMC(this,'q40','c')" data-opt="c"><span class="opt-letter">C</span>Facilita a digestão e o funcionamento do intestino do bebé.</button>
+      <button class="mc-option" onclick="checkMC(this,'q40','d')" data-opt="d"><span class="opt-letter">D</span>Permite uma melhor adaptação do bebé ao apetite e sede, bem como a outros alimentos.</button>
+    </div>
+    <div class="feedback-box" id="q40-fb"></div>
+  </div>
+</div>
+
+<!-- Q41 DESENVOLVIMENTO -->
+<div class="question-card" id="q41">
+  <div class="question-header">
+    <div class="q-number">52</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Descreve os cuidados que a puérpera deve ter APÓS cada mamada.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Pensa na higiene e integridade da mama, no estado em que deve ficar após a mamada, e no que fazer para prevenir desconforto ou complicações entre mamadas.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q41')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q41-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        • As mamas devem ficar vazias e macias no final de cada mamada.<br>
+        • Expremer umas gotas de colostro/leite e envolver o mamilo e aréola. Deixar secar e só depois tapar a mama.<br>
+        • Manter as mamas secas no intervalo das mamadas.<br>
+        • Recomeçar a próxima mamada pela mama que terminou na mamada anterior.<br>
+        • Aliviar o desconforto causado pela descida do leite com gelo (não diretamente na pele), após a mamada, para prevenir o ingurgitamento.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q42 DESENVOLVIMENTO -->
+<div class="question-card" id="q42">
+  <div class="question-header">
+    <div class="q-number">53</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Indica os exercícios físicos recomendados à puérpera no pós-parto e qual o seu objetivo principal.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Quais as zonas do corpo que ficaram mais afetadas pela gravidez e pelo parto? Que tipo de movimentos ou contrações ajudam a recuperar essas áreas?</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q42')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q42-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        <strong>Objetivo:</strong> Recuperar o tónus da parede abdominal e do pavimento pélvico, que ficaram distendidos durante a gravidez.<br><br>
+        <strong>Exercícios:</strong><br>
+        • <em>Respiração abdominal:</em> Respirar profundamente 5 vezes, contraindo a parede abdominal em cada expiração. Repetir 2-3 vezes por dia.<br>
+        • <em>Elevação da cabeça:</em> Em decúbito dorsal, puxar a cabeça tocando o queixo no peito, contraindo os abdominais.<br>
+        • <em>Elevação do tronco:</em> Em decúbito dorsal com braços cruzados, suspender gradualmente a cabeça e ombros em movimentos lentos.<br>
+        • <em>Elevação dos membros inferiores:</em> Levantar alternadamente os membros inferiores até 45°, sem dobrar os joelhos.<br>
+        • <em>Exercícios de Kegel:</em> Contrair os músculos do pavimento pélvico durante a micção para a interromper e depois relaxar.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q85 TF -->
+<div class="question-card" id="q85">
+  <div class="question-header">
+    <div class="q-number">54</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Nas primeiras 2 horas após o parto, recomenda-se repouso absoluto no leito com os membros inferiores estendidos e pernas cruzadas, de forma a promover o repouso do útero e a hemostase da ferida placentar.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q85','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q85','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q85-fb"></div>
+  </div>
+</div>
+
+<!-- Q69 TF -->
+<div class="question-card" id="q69">
+  <div class="question-header">
+    <div class="q-number">55</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A higiene das mamas durante a amamentação deve ser feita com água e sabão com pH neutro, evitando a estimulação do mamilo, e deve usar-se um soutien ajustado com discos de proteção.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q69','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q69','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q69-fb"></div>
+  </div>
+</div>
+
+<!-- Q70 MC -->
+<div class="question-card" id="q70">
+  <div class="question-header">
+    <div class="q-number">56</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são as necessidades calóricas diárias da mulher que amamenta e como devem ser distribuídas?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q70','a')" data-opt="a"><span class="opt-letter">A</span>2000 Kcal por dia, repartidas por 3 refeições</button>
+      <button class="mc-option" onclick="checkMC(this,'q70','b')" data-opt="b"><span class="opt-letter">B</span>2600 Kcal por dia, repartidas por 6 refeições</button>
+      <button class="mc-option" onclick="checkMC(this,'q70','c')" data-opt="c"><span class="opt-letter">C</span>3000 Kcal por dia, repartidas por 5 refeições</button>
+      <button class="mc-option" onclick="checkMC(this,'q70','d')" data-opt="d"><span class="opt-letter">D</span>2200 Kcal por dia, repartidas por 4 refeições</button>
+    </div>
+    <div class="feedback-box" id="q70-fb"></div>
+  </div>
+</div>
+
+<!-- Q71 TF -->
+<div class="question-card" id="q71">
+  <div class="question-header">
+    <div class="q-number">57</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A lavagem do períneo deve ser feita com água corrente após cada micção e dejeção, e pode usar-se Clorohexidina quando necessário, exceto em casos de alergia conhecida.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q71','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q71','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q71-fb"></div>
+  </div>
+</div>
+
+<!-- Q72 MC -->
+<div class="question-card" id="q72">
+  <div class="question-header">
+    <div class="q-number">58</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os sinais de uma boa pega do bebé durante a amamentação?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q72','a')" data-opt="a"><span class="opt-letter">A</span>O queixo do bebé afastado da mama, boca pouco aberta, mais aréola visível abaixo da boca</button>
+      <button class="mc-option" onclick="checkMC(this,'q72','b')" data-opt="b"><span class="opt-letter">B</span>O queixo do bebé toca na mama, boca bem aberta com lábios virados para fora, mais aréola visível acima da boca</button>
+      <button class="mc-option" onclick="checkMC(this,'q72','c')" data-opt="c"><span class="opt-letter">C</span>O bebé mama apenas o mamilo, lábios tensos, tempo de mamada inferior a 5 minutos</button>
+      <button class="mc-option" onclick="checkMC(this,'q72','d')" data-opt="d"><span class="opt-letter">D</span>O nariz do bebé toca na mama, boca semifechada, aréola igualmente visível em todos os lados</button>
+    </div>
+    <div class="feedback-box" id="q72-fb"></div>
+  </div>
+</div>
+
+<!-- Q73 DESENVOLVIMENTO -->
+<div class="question-card" id="q73">
+  <div class="question-header">
+    <div class="q-number">59</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Indica as principais vantagens da amamentação para a mãe, para o bebé e para a família/ambiente.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Pensa no que o leite materno oferece ao bebé em termos de proteção, e o que a amamentação representa para a mãe em termos de recuperação, saúde a longo prazo e ligação emocional. E para a família, considera aspetos práticos e económicos.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q73')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q73-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        <strong>Para o bebé:</strong> Alimento ideal e seguro até aos 6 meses em exclusividade; previne infeções gastrointestinais, respiratórias e urinárias; protege de alergias; confere proteção contra vírus e bactérias; previne diabetes, linfomas, obesidade e doença celíaca; melhora o desenvolvimento da visão e da fala; facilita a digestão.<br><br>
+        <strong>Para a mãe:</strong> Prático e conveniente, sem preparação; promove recuperação rápida pós-parto; menor risco de cancro da mama e ovário, osteoporose e diabetes; atrasa a menstruação (controlo da fertilidade); aumenta a autoconfiança; cria ligação emocional com o bebé.<br><br>
+        <strong>Para a família:</strong> Poupa dinheiro em leite artificial, biberões e esterilizações; facilita as deslocações. <strong>Para o ambiente:</strong> Não necessita de embalagens, utensílios nem gasto de energia.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MÓDULO 5: LÓQUIOS E COMPLICAÇÕES ===================== -->
+<div class="section-header">
+  <div class="section-icon">⚠️</div>
+  <div>
+    <h2>Módulo 5 – Lóquios e Complicações Maternas no Pós-Parto</h2>
+    <p>Verdadeiro/Falso · Escolha Múltipla · Desenvolvimento</p>
+  </div>
+</div>
+
+<!-- Q43 TF -->
+<div class="question-card" id="q43">
+  <div class="question-header">
+    <div class="q-number">60</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Os lóquios hemáticos, de cor vermelho vivo, são normais nos primeiros 3-4 dias após o parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q43','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q43','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q43-fb"></div>
+  </div>
+</div>
+
+<!-- Q44 TF -->
+<div class="question-card" id="q44">
+  <div class="question-header">
+    <div class="q-number">61</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Lóquios com odor fétido são normais e não constituem motivo de preocupação nas primeiras semanas após o parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q44','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q44','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q44-fb"></div>
+  </div>
+</div>
+
+<!-- Q45 TF -->
+<div class="question-card" id="q45">
+  <div class="question-header">
+    <div class="q-number">62</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A incontinência urinária que surge nos primeiros 3-4 meses após o parto é normalmente passageira e pode ser tratada com exercícios de Kegel.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q45','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q45','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q45-fb"></div>
+  </div>
+</div>
+
+<!-- Q46 TF -->
+<div class="question-card" id="q46">
+  <div class="question-header">
+    <div class="q-number">63</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Após uma cesariana, a cicatriz externa costuma ficar avermelhada durante alguns meses, tornando-se mais clara ao fim de 6 meses a 1 ano.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q46','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q46','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q46-fb"></div>
+  </div>
+</div>
+
+<!-- Q47 MC -->
+<div class="question-card" id="q47">
+  <div class="question-header">
+    <div class="q-number">64</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Observa as características dos lóquios e escolhe a opção que os descreve na sequência correta ao longo do tempo:</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="cycle-visual">
+      <div style="font-size:0.8rem;font-weight:800;color:#92400e;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">🩸 Evolução dos Lóquios</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font-size:0.8rem;">
+        <div style="background:white;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:1.2rem;">1️⃣</div>Dias 1-4</div>
+        <div style="background:white;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:1.2rem;">2️⃣</div>Dias 5-10</div>
+        <div style="background:white;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:1.2rem;">3️⃣</div>Dias 10-21</div>
+      </div>
+    </div>
+    <div class="mc-options" style="margin-top:12px;">
+      <button class="mc-option" onclick="checkMC(this,'q47','a')" data-opt="a"><span class="opt-letter">A</span>Vermelho vivo (hemáticos) → Cremosos amarelados (serosos) → Vermelho-rosado (sero-hemáticos).</button>
+      <button class="mc-option" onclick="checkMC(this,'q47','b')" data-opt="b"><span class="opt-letter">B</span>Vermelho vivo (hemáticos) → Vermelho-rosado (sero-hemáticos) → Cremosos amarelados (serosos).</button>
+      <button class="mc-option" onclick="checkMC(this,'q47','c')" data-opt="c"><span class="opt-letter">C</span>Cremosos amarelados → Vermelho vivo → Vermelho-rosado.</button>
+      <button class="mc-option" onclick="checkMC(this,'q47','d')" data-opt="d"><span class="opt-letter">D</span>Vermelho-rosado → Cremosos amarelados → Vermelho vivo.</button>
+    </div>
+    <div class="feedback-box" id="q47-fb"></div>
+  </div>
+</div>
+
+<!-- Q48 MC -->
+<div class="question-card" id="q48">
+  <div class="question-header">
+    <div class="q-number">65</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual das seguintes constitui um SINAL DE ALERTA nos lóquios que deve ser comunicado imediatamente à equipa de saúde?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q48','a')" data-opt="a"><span class="opt-letter">A</span>Lóquios rubros nos primeiros 3-4 dias após o parto.</button>
+      <button class="mc-option" onclick="checkMC(this,'q48','b')" data-opt="b"><span class="opt-letter">B</span>Diminuição progressiva da quantidade de lóquios ao longo das semanas.</button>
+      <button class="mc-option" onclick="checkMC(this,'q48','c')" data-opt="c"><span class="opt-letter">C</span>Lóquios com odor fétido, cor esverdeada ou hemorragia súbita abundante com coágulos volumosos.</button>
+      <button class="mc-option" onclick="checkMC(this,'q48','d')" data-opt="d"><span class="opt-letter">D</span>Lóquios serosos entre o 5º e o 10º dia após o parto.</button>
+    </div>
+    <div class="feedback-box" id="q48-fb"></div>
+  </div>
+</div>
+
+<!-- Q49 MC -->
+<div class="question-card" id="q49">
+  <div class="question-header">
+    <div class="q-number">66</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">O que se deve fazer para aliviar o desconforto causado por hemorroidas no pós-parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q49','a')" data-opt="a"><span class="opt-letter">A</span>Aplicar calor direto na zona afetada e aumentar o consumo de alimentos com baixo teor em fibra.</button>
+      <button class="mc-option" onclick="checkMC(this,'q49','b')" data-opt="b"><span class="opt-letter">B</span>Aplicar gelo indiretamente durante 15 minutos várias vezes ao dia, alternar com água fria e morna, e aumentar a ingestão de fibra e água.</button>
+      <button class="mc-option" onclick="checkMC(this,'q49','c')" data-opt="c"><span class="opt-letter">C</span>Manter repouso absoluto no leito e evitar qualquer tipo de movimento para não agravar a situação.</button>
+      <button class="mc-option" onclick="checkMC(this,'q49','d')" data-opt="d"><span class="opt-letter">D</span>Tomar apenas banhos de imersão com água quente durante pelo menos 30 minutos, 3 vezes ao dia.</button>
+    </div>
+    <div class="feedback-box" id="q49-fb"></div>
+  </div>
+</div>
+
+<!-- Q50 DESENVOLVIMENTO -->
+<div class="question-card" id="q50">
+  <div class="question-header">
+    <div class="q-number">67</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Quais são os cuidados a ter com a episiorrafia no pós-parto? Indica pelo menos cinco medidas.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Pensa nos dois principais riscos associados a uma sutura perineal — infeção e dor — e em como os cuidados diários de higiene e postura podem minimizar cada um deles.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q50')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q50-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        • Aplicar gelo indireto durante 15 minutos, várias vezes ao dia até não sentir dor (aproximadamente 2 dias após o parto).<br>
+        • Não usar tampões.<br>
+        • Manter a região da sutura o mais seca e limpa possível para evitar infeção.<br>
+        • Mudar o penso higiénico com frequência.<br>
+        • Limpar sempre de frente para trás ao urinar ou evacuar.<br>
+        • Evitar ficar sentada por muitas horas seguidas enquanto o períneo está em cicatrização.<br>
+        • Contrair a região glútea antes de se sentar e utilizar uma bóia como apoio.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q51 DESENVOLVIMENTO -->
+<div class="question-card" id="q51">
+  <div class="question-header">
+    <div class="q-number">68</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Descreve a evolução normal dos lóquios após o parto, indicando a cor, composição e duração de cada fase.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Os lóquios mudam de aspeto ao longo das semanas. Pensa no que o organismo está a eliminar em cada fase e como isso se reflete na cor e composição da secreção.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q51')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q51-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        <strong>Lóquios hemáticos (dias 1-4):</strong> Vermelho vivo. Contêm restos de tecido trofoblástico, hemácias e leucócitos. Têm odor característico. Duram 3-4 dias.<br><br>
+        <strong>Lóquios sero-hemáticos (dias 5-10):</strong> Vermelho-rosado ou avermelhado. Contêm hemácias, leucócitos, muco cervical e microrganismos. Têm odor forte.<br><br>
+        <strong>Lóquios serosos (do 10º dia às 3 semanas):</strong> Secreção cremosa amarelada. Contêm leucócitos, células epiteliais, gordura, muco cervical, cristais de colesterol e bactérias.<br><br>
+        Os lóquios desaparecem entre 10 dias e 2 semanas, embora secreções esbranquiçadas possam persistir até cerca de 5 semanas.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q86 TF -->
+<div class="question-card" id="q86">
+  <div class="question-header">
+    <div class="q-number">69</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A eliminação vesical espontânea deve ocorrer nas primeiras 8 horas após o parto. Em caso de retenção vesical, devem ser aplicadas medidas facilitadoras da micção espontânea antes de se recorrer à algaliação.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q86','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q86','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q86-fb"></div>
+  </div>
+</div>
+
+<!-- Q87 MC -->
+<div class="question-card" id="q87">
+  <div class="question-header">
+    <div class="q-number">70</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual é a posição correta da cinta abdominal utilizada após cesariana e qual o principal risco do seu uso prolongado?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q87','a')" data-opt="a"><span class="opt-letter">A</span>Colocada acima do umbigo; risco de hipotermia abdominal</button>
+      <button class="mc-option" onclick="checkMC(this,'q87','b')" data-opt="b"><span class="opt-letter">B</span>Colocada abaixo do umbigo; pode dificultar a recuperação pós-parto e comprometer a localização normal dos órgãos pélvicos</button>
+      <button class="mc-option" onclick="checkMC(this,'q87','c')" data-opt="c"><span class="opt-letter">C</span>Colocada sobre a cicatriz; risco de deiscência da sutura por pressão excessiva</button>
+      <button class="mc-option" onclick="checkMC(this,'q87','d')" data-opt="d"><span class="opt-letter">D</span>Colocada acima do umbigo; pode comprimir o diafragma e dificultar a respiração</button>
+    </div>
+    <div class="feedback-box" id="q87-fb"></div>
+  </div>
+</div>
+
+<!-- Q74 TF -->
+<div class="question-card" id="q74">
+  <div class="question-header">
+    <div class="q-number">71</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A involução uterina no pós-parto dura aproximadamente 10 dias, e as contrações uterinas são mais intensas durante a amamentação porque a sucção do bebé estimula a secreção de occitocina.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q74','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q74','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q74-fb"></div>
+  </div>
+</div>
+
+<!-- Q75 MC -->
+<div class="question-card" id="q75">
+  <div class="question-header">
+    <div class="q-number">72</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os cuidados corretos para a puérpera após cesariana?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q75','a')" data-opt="a"><span class="opt-letter">A</span>Fazer esforços físicos logo no primeiro dia para recuperar o tónus muscular</button>
+      <button class="mc-option" onclick="checkMC(this,'q75','b')" data-opt="b"><span class="opt-letter">B</span>Manter higiene da cicatriz, evitar esforços, apoiar a sutura ao tossir e massajar a área após retirar os pontos</button>
+      <button class="mc-option" onclick="checkMC(this,'q75','c')" data-opt="c"><span class="opt-letter">C</span>Usar cinta apertada permanentemente para apoio abdominal total</button>
+      <button class="mc-option" onclick="checkMC(this,'q75','d')" data-opt="d"><span class="opt-letter">D</span>Evitar qualquer tipo de higiene na zona da cicatriz nas primeiras duas semanas</button>
+    </div>
+    <div class="feedback-box" id="q75-fb"></div>
+  </div>
+</div>
+
+<!-- Q76 TF -->
+<div class="question-card" id="q76">
+  <div class="question-header">
+    <div class="q-number">73</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">A incontinência urinária nos primeiros 3 a 4 meses após o parto é geralmente passageira e pode ser tratada com exercícios de Kegel para reeducação do pavimento pélvico.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q76','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q76','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q76-fb"></div>
+  </div>
+</div>
+
+<!-- Q77 MC -->
+<div class="question-card" id="q77">
+  <div class="question-header">
+    <div class="q-number">74</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os cuidados recomendados para aliviar hemorroidas no pós-parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q77','a')" data-opt="a"><span class="opt-letter">A</span>Aplicar calor direto, aumentar a ingestão de alimentos gordurosos e evitar qualquer movimento</button>
+      <button class="mc-option" onclick="checkMC(this,'q77','b')" data-opt="b"><span class="opt-letter">B</span>Aplicar gelo indiretamente, alternar água fria e morna, adotar posições de conforto e manter a função intestinal regular</button>
+      <button class="mc-option" onclick="checkMC(this,'q77','c')" data-opt="c"><span class="opt-letter">C</span>Fazer repouso absoluto no leito durante uma semana e evitar beber água</button>
+      <button class="mc-option" onclick="checkMC(this,'q77','d')" data-opt="d"><span class="opt-letter">D</span>Aplicar gelo diretamente na zona afetada durante 30 minutos contínuos</button>
+    </div>
+    <div class="feedback-box" id="q77-fb"></div>
+  </div>
+</div>
+
+<!-- Q78 TF -->
+<div class="question-card" id="q78">
+  <div class="question-header">
+    <div class="q-number">75</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">Os edemas dos membros inferiores no pós-parto podem prolongar-se até três semanas e devem ser aliviados elevando as pernas, fazendo pequenas caminhadas e passando água fria nas pernas durante o duche.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q78','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q78','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q78-fb"></div>
+  </div>
+</div>
+
+<!-- Q79 DESENVOLVIMENTO -->
+<div class="question-card" id="q79">
+  <div class="question-header">
+    <div class="q-number">76</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Descreve os cuidados recomendados para a puérpera no que diz respeito à função intestinal no pós-parto: quais os fatores que predispõem à obstipação e o que se deve fazer para a prevenir e tratar.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Pensa no que acontece ao intestino durante o trabalho de parto, no medo que pode inibir a evacuação e nas medidas simples — de dieta, de movimento e de medicação — que podem quebrar esse ciclo.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q79')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q79-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        <strong>Fatores predisponentes:</strong> No pré-parto é habitualmente efetuado um clister de limpeza intestinal, o que retarda a eliminação. A dor da episiorrafia e a presença de hemorroidas inibem a evacuação por receio de deiscência da sutura, criando um ciclo em que a obstipação se agrava progressivamente.<br><br>
+        <strong>O que fazer:</strong><br>
+        • Aumentar a ingestão de água e de alimentos ricos em fibra.<br>
+        • Andar e fazer pequenas caminhadas.<br>
+        • Se não houver eliminação espontânea até às 72 horas após o parto, deve efetuar-se estimulação intestinal (ex.: Microlax).<br>
+        • Se persistir, solicitar ao obstetra a prescrição de medicação adequada.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MÓDULO 6: TAREFAS DO TAS ===================== -->
+<div class="section-header">
+  <div class="section-icon">👩‍⚕️</div>
+  <div>
+    <h2>Módulo 6 – Tarefas do Técnico Auxiliar de Saúde</h2>
+    <p>Verdadeiro/Falso · Escolha Múltipla · Desenvolvimento</p>
+  </div>
+</div>
+
+<!-- Q52 TF -->
+<div class="question-card" id="q52">
+  <div class="question-header">
+    <div class="q-number">77</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O TAS pode tomar decisões clínicas de forma autónoma e independente, sem necessidade de comunicar à equipa de enfermagem.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q52','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q52','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q52-fb"></div>
+  </div>
+</div>
+
+<!-- Q53 TF -->
+<div class="question-card" id="q53">
+  <div class="question-header">
+    <div class="q-number">78</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O TAS deve acompanhar o bem-estar físico e emocional da mulher ao longo do trabalho de parto, oferecendo-lhe líquidos orais e informação sobre o que ela desejar saber.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q53','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q53','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q53-fb"></div>
+  </div>
+</div>
+
+<!-- Q54 TF -->
+<div class="question-card" id="q54">
+  <div class="question-header">
+    <div class="q-number">79</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O TAS deve realizar precocemente o contacto pele a pele entre mãe e filho e apoiar o início da amamentação dentro de 1 hora após o parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q54','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q54','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q54-fb"></div>
+  </div>
+</div>
+
+<!-- Q55 MC -->
+<div class="question-card" id="q55">
+  <div class="question-header">
+    <div class="q-number">80</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual é o papel do supervisor do TAS nos contextos de saúde?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q55','a')" data-opt="a"><span class="opt-letter">A</span>Um médico especialista que define todos os procedimentos a realizar pelo TAS sem qualquer autonomia.</button>
+      <button class="mc-option" onclick="checkMC(this,'q55','b')" data-opt="b"><span class="opt-letter">B</span>Um enfermeiro que atua como consultor, orientador e conselheiro, promovendo boas práticas e apoiando o desenvolvimento do TAS.</button>
+      <button class="mc-option" onclick="checkMC(this,'q55','c')" data-opt="c"><span class="opt-letter">C</span>Um assistente administrativo que coordena os horários e distribuição de tarefas do TAS.</button>
+      <button class="mc-option" onclick="checkMC(this,'q55','d')" data-opt="d"><span class="opt-letter">D</span>Um familiar da puérpera que acompanha o TAS para garantir a qualidade dos cuidados prestados.</button>
+    </div>
+    <div class="feedback-box" id="q55-fb"></div>
+  </div>
+</div>
+
+<!-- Q56 MC -->
+<div class="question-card" id="q56">
+  <div class="question-header">
+    <div class="q-number">81</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os objetivos gerais do TAS no cuidado à puérpera, que este deve desempenhar com autonomia?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q56','a')" data-opt="a"><span class="opt-letter">A</span>Prescrever analgésicos, avaliar a ferida cirúrgica e decidir sobre o momento de alta hospitalar.</button>
+      <button class="mc-option" onclick="checkMC(this,'q56','b')" data-opt="b"><span class="opt-letter">B</span>Otimizar a recuperação fisiológica e psicológica, promover a independência, facilitar a aprendizagem dos cuidados ao RN e promover vínculos afetivos familiares.</button>
+      <button class="mc-option" onclick="checkMC(this,'q56','c')" data-opt="c"><span class="opt-letter">C</span>Realizar toque vaginal, interpretar CTG e decidir sobre a necessidade de episiotomia.</button>
+      <button class="mc-option" onclick="checkMC(this,'q56','d')" data-opt="d"><span class="opt-letter">D</span>Administrar medicação intravenosa, colher amostras de sangue e realizar pensos cirúrgicos complexos.</button>
+    </div>
+    <div class="feedback-box" id="q56-fb"></div>
+  </div>
+</div>
+
+<!-- Q57 MC -->
+<div class="question-card" id="q57">
+  <div class="question-header">
+    <div class="q-number">82</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais dos seguintes cuidados imediatos no pós-parto são da responsabilidade do TAS?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q57','a')" data-opt="a"><span class="opt-letter">A</span>Prescrição de analgésicos e avaliação ecográfica do útero.</button>
+      <button class="mc-option" onclick="checkMC(this,'q57','b')" data-opt="b"><span class="opt-letter">B</span>Avaliação das características das perdas sanguíneas, lavagem vulvoperineal, aplicação de gelo na perineorrafia e colocação do bebé ao peito.</button>
+      <button class="mc-option" onclick="checkMC(this,'q57','c')" data-opt="c"><span class="opt-letter">C</span>Sutura da episiorrafia e interpretação dos resultados analíticos.</button>
+      <button class="mc-option" onclick="checkMC(this,'q57','d')" data-opt="d"><span class="opt-letter">D</span>Realização de algaliação e administração de ocitócicos por via endovenosa.</button>
+    </div>
+    <div class="feedback-box" id="q57-fb"></div>
+  </div>
+</div>
+
+<!-- Q58 DESENVOLVIMENTO -->
+<div class="question-card" id="q58">
+  <div class="question-header">
+    <div class="q-number">83</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Quais são as tarefas que o TAS deve executar sob supervisão direta de um enfermeiro no âmbito da saúde materna? Indica pelo menos quatro exemplos.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: O TAS trabalha sempre em cooperação, nunca de forma autónoma. Pensa nas situações de gravidez, parto e pós-parto em que pode ser necessário apoio — tanto para a mãe como para o recém-nascido.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q58')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q58-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        Qualquer quatro das seguintes tarefas:<br><br>
+        • Cooperar com outros profissionais no tratamento da mulher com complicações de gravidez.<br>
+        • Cooperar com outros profissionais no tratamento da mulher com complicações pós-aborto.<br>
+        • Garantir um ambiente seguro durante o trabalho de parto.<br>
+        • Cooperar na implementação de programas de promoção, prevenção e controlo da dor.<br>
+        • Cooperar no tratamento de recém-nascido com alterações morfológicas e funcionais.<br>
+        • Cooperar no tratamento da puérpera com patologia associada e/ou concomitante.<br>
+        • Cooperar no tratamento do recém-nascido com problemas de saúde no período neonatal.<br>
+        • Cooperar no tratamento de complicações associadas ao climatério.<br>
+        • Cooperar no diagnóstico das afeções do aparelho genito-urinário e/ou da mama.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q59 DESENVOLVIMENTO -->
+<div class="question-card" id="q59">
+  <div class="question-header">
+    <div class="q-number">84</div>
+    <div>
+      <div class="q-type-badge">✏️ Desenvolvimento</div>
+      <div class="question-text">Descreve os cuidados diários que o TAS deve prestar à puérpera durante o internamento.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <textarea class="dev-textarea" placeholder="Escreve a tua resposta aqui..."></textarea>
+    <p class="dev-hint">💡 Dica: Percorre mentalmente um turno de cuidados — o que observas, o que higienizas, o que avalias e como apoias a mãe na amamentação e nos cuidados ao bebé.</p>
+    <button class="show-answer-btn" onclick="showModelAnswer('q59')">💡 Ver resposta modelo</button>
+    <div class="model-answer" id="q59-model">
+      <div class="model-answer-title">📋 Resposta Modelo</div>
+      <div class="model-answer-text">
+        • Observação cuidadosa do aspeto geral da utente, dialogando sobre dificuldades, preocupações e expectativas.<br>
+        • Prestação dos cuidados vulvoperineais, iniciando sempre com o convite à micção espontânea.<br>
+        • Avaliação das características dos lóquios.<br>
+        • Ajuda na posição deitada para colocação de cinta ou faixa abdominal.<br>
+        • Avaliação das mamas — observar integridade dos mamilos e saída de colostro.<br>
+        • Após a mamada, recomendar massagem do mamilo com uma gota de leite e deixar secar.<br>
+        • Pedir colaboração da mãe nos cuidados ao bebé e, no último dia de hospitalização, convidá-la a executar os cuidados de higiene ao filho.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q88 MC -->
+<div class="question-card" id="q88">
+  <div class="question-header">
+    <div class="q-number">85</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Qual é a diferença entre as tarefas do TAS descritas em 9.1 e as descritas em 9.2 do manual?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q88','a')" data-opt="a"><span class="opt-letter">A</span>9.1 são tarefas administrativas; 9.2 são tarefas clínicas</button>
+      <button class="mc-option" onclick="checkMC(this,'q88','b')" data-opt="b"><span class="opt-letter">B</span>9.1 são tarefas executadas sob supervisão direta do enfermeiro; 9.2 são tarefas que o TAS pode executar com autonomia</button>
+      <button class="mc-option" onclick="checkMC(this,'q88','c')" data-opt="c"><span class="opt-letter">C</span>9.1 são tarefas realizadas apenas na maternidade; 9.2 são tarefas realizadas em ambulatório</button>
+      <button class="mc-option" onclick="checkMC(this,'q88','d')" data-opt="d"><span class="opt-letter">D</span>9.1 são tarefas do pré-parto; 9.2 são tarefas exclusivas do pós-parto</button>
+    </div>
+    <div class="feedback-box" id="q88-fb"></div>
+  </div>
+</div>
+
+<!-- Q80 TF -->
+<div class="question-card" id="q80">
+  <div class="question-header">
+    <div class="q-number">86</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O TAS pode, com autonomia, oferecer líquidos orais à parturiente, dar liberdade na seleção da posição durante o trabalho de parto e prevenir a hipotermia do bebé após o nascimento.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q80','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q80','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q80-fb"></div>
+  </div>
+</div>
+
+<!-- Q81 MC -->
+<div class="question-card" id="q81">
+  <div class="question-header">
+    <div class="q-number">87</div>
+    <div>
+      <div class="q-type-badge">🔘 Escolha Múltipla</div>
+      <div class="question-text">Quais são os cuidados imediatos que o TAS deve prestar no pós-parto?</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="mc-options">
+      <button class="mc-option" onclick="checkMC(this,'q81','a')" data-opt="a"><span class="opt-letter">A</span>Prescrever analgésicos, realizar a sutura perineal e registar o parto no sistema informático</button>
+      <button class="mc-option" onclick="checkMC(this,'q81','b')" data-opt="b"><span class="opt-letter">B</span>Avaliar as perdas sanguíneas, estimular a micção espontânea, lavagem vulvoperineal com antissético, aplicar gelo na perineorrafia e colocar o bebé ao peito</button>
+      <button class="mc-option" onclick="checkMC(this,'q81','c')" data-opt="c"><span class="opt-letter">C</span>Realizar a algaliação imediata, administrar ocitocina e fazer o registo dos lóquios no processo clínico</button>
+      <button class="mc-option" onclick="checkMC(this,'q81','d')" data-opt="d"><span class="opt-letter">D</span>Transferir a puérpera para o quarto, administrar analgesia e realizar penso cirúrgico à episiorrafia</button>
+    </div>
+    <div class="feedback-box" id="q81-fb"></div>
+  </div>
+</div>
+
+<!-- Q82 TF -->
+<div class="question-card" id="q82">
+  <div class="question-header">
+    <div class="q-number">88</div>
+    <div>
+      <div class="q-type-badge">✅ Verdadeiro ou Falso</div>
+      <div class="question-text">O TAS deve esterilizar adequadamente o corte do cordão umbilical e realizar precocemente o contacto pele a pele entre mãe e filho, apoiando o início da amamentação dentro de 1 hora após o parto.</div>
+    </div>
+  </div>
+  <div class="question-body">
+    <div class="tf-options">
+      <button class="tf-btn" onclick="checkTF(this,'q82','true')">👍 Verdadeiro</button>
+      <button class="tf-btn" onclick="checkTF(this,'q82','false')">👎 Falso</button>
+    </div>
+    <div class="feedback-box" id="q82-fb"></div>
+  </div>
+</div>
+
+<!-- BOTÃO SUBMETER -->
+<div class="submit-all-wrap">
+  <button class="submit-all-btn" onclick="showFinalResults()">
+    🏁 Ver Resultado Final
+  </button>
+</div>
+
+<!-- RESULTADOS -->
+<div id="results-section">
+  <div class="results-trophy" id="results-trophy">🏆</div>
+  <div class="results-title">Resultado Final</div>
+  <div class="results-grade" id="results-grade">0</div>
+  <div class="results-subtitle" id="results-subtitle">valores</div>
+  <div class="results-stats">
+    <div class="rstat correct"><span class="rstat-num" id="res-correct">0</span><span class="rstat-label">Respostas Certas</span></div>
+    <div class="rstat wrong"><span class="rstat-num" id="res-wrong">0</span><span class="rstat-label">Respostas Erradas</span></div>
+    <div class="rstat"><span class="rstat-num" id="res-total">0</span><span class="rstat-label">Total Questões</span></div>
+    <div class="rstat"><span class="rstat-num" id="res-pct">0%</span><span class="rstat-label">Percentagem</span></div>
+  </div>
+  <div class="result-message" id="result-message"></div>
+  <div style="font-size:0.85rem;color:#6b7280;font-weight:600;margin-bottom:16px;">Nota: As questões de desenvolvimento não são contabilizadas automaticamente na nota final.</div>
+  <button class="restart-btn" onclick="restartQuiz()">🔄 Recomeçar o Quiz</button>
+</div>
+
+</main>
+
+<script>
+const STORAGE_KEY = 'quiz_saude_materna_parte2_v1';
+
+const answers = {
+  q1: 'true', q2: 'false', q3: 'true', q4: 'false', q5: 'false',
+  q6: 'true', q7: 'false', q8: 'false', q9: 'true',
+  q10: 'b', q11: 'b', q12: 'b', q13: 'c', q14: 'b', q15: 'c',
+  q18: 'true', q19: 'false', q20: 'false',
+  q21: 'b', q22: 'c', q23: 'b',
+  q25: 'false', q26: 'true',
+  q27: 'c', q28: 'b',
+  q30: 'true', q31: 'false', q32: 'true', q33: 'false', q34: 'true', q35: 'true',
+  q36: 'b', q37: 'b', q38: 'b', q39: 'c', q40: 'b',
+  q43: 'true', q44: 'false', q45: 'true', q46: 'true',
+  q47: 'b', q48: 'c', q49: 'b',
+  q52: 'false', q53: 'true', q54: 'true',
+  q55: 'b', q56: 'b', q57: 'b',
+  q60: 'true', q61: 'c', q62: 'true',
+  q63: 'a', q64: 'true', q65: 'c',
+  q66: 'true', q67: 'true', q68: 'b',
+  q69: 'true', q70: 'b', q71: 'true', q72: 'b',
+  q74: 'true', q75: 'b', q76: 'true', q77: 'b', q78: 'true',
+  q80: 'true', q81: 'b', q82: 'true',
+  q83: 'b', q84: 'true', q85: 'true',
+  q86: 'true', q87: 'b', q88: 'b',
+};
+
+const explanations = {
+  q1: { correct: "✅ Correto! O parto resulta do aumento progressivo da excitabilidade uterina, possibilitado por dois eventos: mudanças hormonais progressivas e mudanças mecânicas progressivas.", wrong: "❌ Incorreto! O parto resulta exatamente do aumento progressivo da excitabilidade uterina, graças a mudanças hormonais (estrogénios, occitocina, prostaglandinas) e mecânicas (distensão uterina e do colo)." },
+  q2: { correct: "✅ Correto! Esta afirmação é FALSA. É o ESTROGÉNIO que aumenta a contratilidade uterina ao aumentar as junções comunicantes. A PROGESTERONA REDUZ a contratilidade, pois retém Ca²⁺.", wrong: "❌ Incorreto! É o ESTROGÉNIO que aumenta a contratilidade uterina. A PROGESTERONA, pelo contrário, REDUZ a contratilidade uterina ao reter Ca²⁺." },
+  q3: { correct: "✅ Correto! A partir do sétimo mês, aumenta a produção de estrogénios e diminui ligeiramente a progesterona, favorecendo o aumento da contratilidade uterina.", wrong: "❌ Incorreto! A afirmação é verdadeira: a partir do sétimo mês, a produção de estrogénios aumenta e a concentração de progesterona diminui ligeiramente, preparando o útero para o parto." },
+  q4: { correct: "✅ Correto! Esta afirmação é FALSA. Durante os últimos meses, a musculatura uterina AUMENTA (não diminui) os recetores de occitocina, tornando-se mais sensível a esta hormona.", wrong: "❌ Incorreto! A afirmação é falsa. Os recetores de occitocina AUMENTAM nos últimos meses de gravidez, aumentando consequentemente a sensibilidade do útero à occitocina." },
+  q5: { correct: "✅ Correto! Esta afirmação é FALSA. As contrações do parto ocorrem de forma INTERMITENTE. Contrações contínuas interfeririam com o fluxo sanguíneo da placenta, podendo levar ao óbito fetal.", wrong: "❌ Incorreto! As contrações do parto são INTERMITENTES. Contrações fortes e contínuas poderiam interromper o fluxo sanguíneo através da placenta, causando sofrimento fetal." },
+  q6: { correct: "✅ Correto! Em 95% dos nascimentos o bebé apresenta-se em posição cefálica, funcionando a cabeça como uma cunha que abre as estruturas do canal do parto.", wrong: "❌ Incorreto! A afirmação é verdadeira: em 95% dos nascimentos o bebé apresenta-se em posição cefálica, o que facilita a abertura do canal de parto." },
+  q7: { correct: "✅ Correto! Esta afirmação é FALSA. A duração é muito diferente: numa primípara o 1º estadio dura 11-12 horas, enquanto numa multípara dura apenas 7-8 horas.", wrong: "❌ Incorreto! A duração do 1º estadio é diferente: 11-12 horas numa primípara e apenas 7-8 horas numa multípara." },
+  q8: { correct: "✅ Correto! Esta afirmação é FALSA. A episiotomia por rotina é considerada desnecessária, pois aumenta a perda hemática materna e o risco de laceração perineal, e atrasa a recuperação da atividade sexual.", wrong: "❌ Incorreto! A episiotomia por rotina é considerada DESNECESSÁRIA. Aumenta a perda hemática, o risco de laceração perineal e atrasa a recuperação sexual." },
+  q9: { correct: "✅ Correto! Após 4 semanas pós-parto, o útero retorna ao tamanho normal. O peso do útero reduz 50% numa semana durante o processo de involução.", wrong: "❌ Incorreto! A afirmação é verdadeira: após 4 semanas pós-parto, o útero retorna ao tamanho normal. A involução uterina dura as primeiras 4 a 5 semanas." },
+  q10: { correct: "✅ Correto! A occitocina é secretada em maior quantidade pela hipófise durante o parto, principalmente por reflexos gerados a partir da dilatação ou irritação do colo uterino.", wrong: "❌ Incorreto! A occitocina é secretada pela hipófise (não pelo fígado), em maior quantidade durante o parto, por reflexos gerados na dilatação do colo uterino. Também aumenta os recetores uterinos no final da gravidez." },
+  q11: { correct: "✅ Correto! Os sinais que antecedem o parto incluem: contrações de Braxton-Hicks, descida da apresentação fetal, aumento da leucorreia, aumento da frequência urinária e saída do rolhão mucoso.", wrong: "❌ Incorreto! Os sinais que antecedem o parto são: contrações de Braxton-Hicks, descida da apresentação, aumento da leucorreia, aumento da frequência urinária e saída do rolhão mucoso." },
+  q12: { correct: "✅ Correto! No início do trabalho de parto as contrações ocorrem a cada 30 minutos. Com a progressão, passam a ocorrer a cada 1-3 minutos.", wrong: "❌ Incorreto! As contrações iniciam a cada 30 minutos e, à medida que o parto progride, passam a ocorrer a cada 1-3 minutos — não o contrário." },
+  q13: { correct: "✅ Correto! O terceiro estadio corresponde à separação e expulsão da placenta, que ocorre 10 a 45 minutos após o nascimento do bebé, quando o útero continua a contrair-se e diminuir de tamanho.", wrong: "❌ Incorreto! O terceiro estadio é a separação e expulsão da placenta (10-45 minutos após o parto). O primeiro é a dilatação, o segundo a expulsão fetal, e o quarto o puerpério imediato." },
+  q14: { correct: "✅ Correto! O globo de segurança de Pinard resulta da contração permanente e hipertónica das fibras musculares uterinas dispostas em espiral à volta dos vasos sanguíneos, promovendo a hemostase.", wrong: "❌ Incorreto! O globo de segurança de Pinard promove a HEMOSTASE através da contração permanente das fibras musculares uterinas em espiral à volta dos vasos sanguíneos, comprimindo-os." },
+  q15: { correct: "✅ Correto! A análise sumária de urina com fita-teste avalia parâmetros urinários (proteínas, glicose, etc.) e não é utilizada para avaliar a posição do feto. Os métodos corretos são: Manobras de Leopold, toque vaginal, auscultação cardíaca fetal e ecografia.", wrong: "❌ Incorreto! A análise de urina não avalia a posição do feto. Os métodos utilizados para este fim são: Manobras de Leopold, toque vaginal, auscultação cardíaca fetal e ecografia." },
+  q18: { correct: "✅ Correto! O parto eutócico (eutocia = trabalho de parto normal ou natural) consiste na expulsão do feto por via vaginal, com ou sem episiotomia, e sem intervenção instrumental.", wrong: "❌ Incorreto! A afirmação é verdadeira: o parto eutócico é o parto vaginal sem recurso a instrumentos cirúrgicos, onde a expulsão ocorre apenas pela força das contrações uterinas." },
+  q19: { correct: "✅ Correto! Esta afirmação é FALSA. Embora partilhem muitas indicações, o fórceps tem indicações adicionais como doenças maternas (pneumopatias, cardiopatias), esgotamento e cicatriz de cesariana anterior.", wrong: "❌ Incorreto! Embora partilhem muitas indicações, não são totalmente iguais. O fórceps tem indicações adicionais como doenças maternas (pneumopatias, cardiopatias, hipertensão), esgotamento e período expulsivo prolongado com cicatriz de cesariana." },
+  q20: { correct: "✅ Correto! Esta afirmação é FALSA. A cesariana é realizada quando existe impossibilidade ou contraindicação de parto vaginal. A decisão deve ser conjunta e informada, tendo em conta fatores médicos.", wrong: "❌ Incorreto! A cesariana não é realizada por simples opção. É indicada quando existe impossibilidade ou contraindicação de parto vaginal, incluindo situações de risco para a mãe ou para o feto." },
+  q21: { correct: "✅ Correto! A placenta prévia total é uma indicação MATERNA absoluta para cesariana, pois implica que a placenta está a obstruir completamente o canal de parto.", wrong: "❌ Incorreto! A falta de progressão da cabeça fetal é indicação para fórceps/ventosa; o sofrimento fetal e o prolapso do cordão são indicações FETAIS. A placenta prévia total é uma indicação MATERNA." },
+  q22: { correct: "✅ Correto! O uso de fórceps ou ventosa para concluir o parto caracteriza-o como distócico, não normal. O parto normal tem início espontâneo, posição cefálica, entre 37-42 semanas, e boa condição pós-parto.", wrong: "❌ Incorreto! O uso de fórceps ou ventosa torna o parto distócico (não normal). Num parto normal o bebé nasce espontaneamente, sem intervenção instrumental." },
+  q23: { correct: "✅ Correto! Distocia define-se como o parto prolongado, doloroso ou difícil devido a fatores mecânicos provocados pelo feto, pelo trajeto (pelve e tecidos moles), por força inadequada ou pela posição da mãe.", wrong: "❌ Incorreto! Distocia é o parto prolongado, doloroso ou difícil devido a fatores mecânicos, força inadequada ou posição da mãe. Não se confunde com parto normal, prematuro ou cesariana eletiva." },
+  q25: { correct: "✅ Correto! Esta afirmação é FALSA. A experiência do parto é multifacetada e única para cada mulher, influenciada por fatores individuais, socioculturais e situacionais, não apenas pelos procedimentos médicos.", wrong: "❌ Incorreto! A experiência do parto é única para cada mulher e influenciada por múltiplos fatores: idade, história obstétrica, tipo de parto, analgesia, contexto institucional, apoio emocional, entre outros." },
+  q26: { correct: "✅ Correto! A qualidade da experiência do parto interfere no ajustamento emocional da mulher, na relação com o bebé e na interação familiar. É um fenómeno multifacetado com impacto a longo prazo.", wrong: "❌ Incorreto! A afirmação é verdadeira: a qualidade da experiência do parto tem impacto no ajustamento emocional pós-parto, na relação mãe-bebé e na interação familiar." },
+  q27: { correct: "✅ Correto! Os fatores associados a uma vivência positiva incluem: alívio da dor, promoção da participação ativa da mulher, contacto imediato com o filho e apoio emocional do companheiro e equipa.", wrong: "❌ Incorreto! Os fatores positivos incluem o alívio da dor, a promoção da participação ativa, o contacto pele a pele precoce e o apoio do companheiro. O sofrimento e má atenção são fatores NEGATIVOS." },
+  q28: { correct: "✅ Correto! O técnico de saúde deve ver a mulher como um todo — não apenas uma máquina biológica — prestando cuidados físicos e emocionais, ouvindo-a, acompanhando-a e mostrando que não está sozinha.", wrong: "❌ Incorreto! O manual defende que o técnico de saúde deve ver a mulher como um todo, prestando cuidados físicos e emocionais, ouvindo-a ativamente, acompanhando-a e mostrando que não está sozinha." },
+  q30: { correct: "✅ Correto! O puerpério é o período de 6 semanas após o parto, no qual ocorre a regressão das alterações anatómicas e fisiológicas da gravidez.", wrong: "❌ Incorreto! A afirmação é verdadeira: o puerpério é o período de 6 semanas após o parto, durante o qual o organismo regressa ao estado pré-gravídico." },
+  q31: { correct: "✅ Correto! Esta afirmação é FALSA. As bebidas alcoólicas devem ser completamente banidas durante a lactação, pois o álcool passa para o leite materno.", wrong: "❌ Incorreto! As bebidas alcoólicas devem ser BANIDAS durante a lactação. O álcool passa para o leite materno e é prejudicial ao bebé. Também se devem restringir as bebidas excitantes (café, chá)." },
+  q32: { correct: "✅ Correto! O levante deve ser incentivado entre a 6ª e a 12ª hora após o parto, sendo breve e acompanhado, com avaliação prévia da PA para prevenir lipotímia.", wrong: "❌ Incorreto! A afirmação é verdadeira: o levante é incentivado entre a 6ª e a 12ª hora, sendo breve, acompanhado e com avaliação prévia da pressão arterial para prevenir lipotímia." },
+  q33: { correct: "✅ Correto! Esta afirmação é FALSA. O leite materno varia na composição e quantidade ao longo do dia, ao longo da vida do bebé e ao longo da mesma mamada.", wrong: "❌ Incorreto! O leite materno VARIA na composição e quantidade ao longo do dia, ao longo da vida do bebé e mesmo durante a mesma mamada. É esta adaptação que o torna tão valioso." },
+  q34: { correct: "✅ Correto! O leite materno é suficiente para satisfazer todas as necessidades nutricionais do bebé até aos 6 meses em exclusividade. Após esta idade deve ser complementado com outros alimentos.", wrong: "❌ Incorreto! A afirmação é verdadeira: a amamentação exclusiva é suficiente até aos 6 meses. Após esta idade deve ser complementada com outros nutrientes provenientes de outros alimentos." },
+  q35: { correct: "✅ Correto! A zona genital deve ser mantida limpa e seca, com mudança frequente de pensos e lavagem do períneo com água corrente após cada micção e dejeção, podendo usar-se Clorohexidina se necessário.", wrong: "❌ Incorreto! A afirmação é verdadeira: a higiene genital frequente é essencial no pós-parto, com lavagem do períneo após cada micção e dejeção e mudança frequente de pensos." },
+  q36: { correct: "✅ Correto! O puerpério divide-se em: imediato (primeiras 24h), precoce (até ao final da 1ª semana) e tardio (até ao final da 6ª semana).", wrong: "❌ Incorreto! Os três períodos do puerpério são: imediato (primeiras 24h), precoce (até ao final da 1ª semana) e tardio (até ao final da 6ª semana)." },
+  q37: { correct: "✅ Correto! As necessidades calóricas para a mulher que amamenta são de 2600 Kcal diárias, repartidas por 6 refeições, incluindo proteínas, hidratos de absorção lenta, gorduras, fibras e fruta.", wrong: "❌ Incorreto! A mulher que amamenta necessita de 2600 Kcal/dia, repartidas por 6 refeições. Uma dieta diversificada com proteínas, hidratos de absorção lenta, gorduras, fibras e fruta é essencial." },
+  q38: { correct: "✅ Correto! Os sinais de boa pega são: o queixo do bebé toca na mama, a boca está bem aberta com lábios virados para fora, e vê-se mais aréola acima do que abaixo da boca do bebé.", wrong: "❌ Incorreto! Uma boa pega caracteriza-se por: queixo do bebé a tocar na mama, boca bem aberta com lábios virados para fora, e mais aréola visível acima do que abaixo da boca do bebé." },
+  q39: { correct: "✅ Correto! Deve usar-se um soutien ajustado com discos de proteção para manter os mamilos secos e prevenir fissuras. A higiene deve ser feita com água e sabão com pH neutro, evitando a estimulação do mamilo.", wrong: "❌ Incorreto! Os cuidados corretos incluem: higiene com sabão de pH neutro, soutien ajustado com discos de proteção para manter os mamilos secos e prevenir fissuras. A estimulação do mamilo deve ser evitada." },
+  q40: { correct: "✅ Correto! As vantagens da amamentação para a MÃE incluem: recuperação rápida pós-parto, menor risco de cancro da mama e ovário, atraso da menstruação (controlo da fertilidade) e aumento da autoconfiança.", wrong: "❌ Incorreto! As vantagens para o bebé são a prevenção de infeções, facilitação da digestão e adaptação alimentar. A vantagem para a MÃE é a promoção da recuperação pós-parto e menor risco de cancros." },
+  q43: { correct: "✅ Correto! Os lóquios hemáticos, de cor vermelho vivo, contêm restos de tecido trofoblástico, hemácias e leucócitos, e são normais nos primeiros 3-4 dias após o parto.", wrong: "❌ Incorreto! A afirmação é verdadeira: os lóquios hemáticos (vermelho vivo) são normais nos primeiros 3-4 dias após o parto, contendo restos de tecido trofoblástico, hemácias e leucócitos." },
+  q44: { correct: "✅ Correto! Esta afirmação é FALSA. Lóquios com odor fétido são um SINAL DE ALERTA que indica possível infeção (endometrite). Os lóquios normais têm um odor semelhante ao sangue menstrual.", wrong: "❌ Incorreto! Lóquios com odor fétido NÃO são normais. Indicam possível infeção uterina (endometrite) e devem ser comunicados imediatamente à equipa de saúde." },
+  q45: { correct: "✅ Correto! A incontinência urinária nos primeiros 3-4 meses pós-parto é normalmente passageira. Por vezes requer reeducação muscular através dos exercícios de Kegel.", wrong: "❌ Incorreto! A afirmação é verdadeira: a incontinência urinária pós-parto é habitualmente passageira, podendo ser tratada com exercícios de Kegel para reabilitar o pavimento pélvico." },
+  q46: { correct: "✅ Correto! A cicatriz externa da cesariana fica habitualmente avermelhada durante alguns meses, tornando-se mais clara ao fim de 6 meses a 1 ano, dependendo do tipo de pele e genética.", wrong: "❌ Incorreto! A afirmação é verdadeira: a cicatriz da cesariana fica avermelhada durante alguns meses e torna-se mais clara entre 6 meses a 1 ano após a cirurgia." },
+  q47: { correct: "✅ Correto! A sequência correta dos lóquios é: vermelho vivo (hemáticos, dias 1-4) → vermelho-rosado (sero-hemáticos, dias 5-10) → cremosos amarelados (serosos, do 10º dia às 3 semanas).", wrong: "❌ Incorreto! A sequência correta é: hemáticos (vermelho vivo, 1-4 dias) → sero-hemáticos (vermelho-rosado, 5-10 dias) → serosos (cremosos amarelados, 10º dia a 3 semanas)." },
+  q48: { correct: "✅ Correto! São sinais de alerta dos lóquios: odor fétido (sugere infeção), cor esverdeada/purulenta e hemorragia súbita abundante com coágulos volumosos. Todos requerem comunicação imediata.", wrong: "❌ Incorreto! Os sinais de alerta são: odor fétido, cor esverdeada/purulenta e hemorragia súbita abundante. Lóquios rubros nos primeiros dias, lóquios serosos e diminuição progressiva são NORMAIS." },
+  q49: { correct: "✅ Correto! Para aliviar hemorroidas: aplicar gelo indiretamente durante 15 minutos várias vezes ao dia, alternar água fria e morna, adotar posições de conforto, e aumentar fibra e água na dieta.", wrong: "❌ Incorreto! O tratamento das hemorroidas inclui: gelo indireto, alternância de água fria e morna, posições de conforto, aumento da ingestão de fibra e água, e medicação indicada pelo obstetra." },
+  q52: { correct: "✅ Correto! Esta afirmação é FALSA. O TAS não tem autonomia para tomar decisões clínicas de forma independente. Todas as alterações detetadas devem ser imediatamente comunicadas ao enfermeiro ou médico responsável.", wrong: "❌ Incorreto! O TAS NÃO tem autonomia para tomar decisões clínicas independentes. Deve sempre comunicar as suas observações e alterações ao enfermeiro ou médico responsável." },
+  q53: { correct: "✅ Correto! Acompanhar o bem-estar físico e emocional, oferecer líquidos orais e fornecer informação são tarefas que o TAS pode desempenhar com autonomia durante o trabalho de parto.", wrong: "❌ Incorreto! A afirmação é verdadeira: o TAS deve acompanhar o bem-estar da parturiente, oferecer-lhe líquidos orais e fornecer-lhe a informação e explicações que ela desejar." },
+  q54: { correct: "✅ Correto! O contacto pele a pele precoce e o apoio ao início da amamentação dentro de 1 hora são tarefas que o TAS deve promover ativamente após o parto.", wrong: "❌ Incorreto! A afirmação é verdadeira: o TAS deve promover o contacto pele a pele precocemente e apoiar o início da amamentação dentro da primeira hora pós-parto." },
+  q55: { correct: "✅ Correto! O supervisor do TAS é um enfermeiro que atua como consultor, conselheiro e orientador, disponibilizando conhecimentos, promovendo boas práticas e estimulando a autorreflexão.", wrong: "❌ Incorreto! O supervisor do TAS é um ENFERMEIRO (não um médico ou administrativo) que atua como consultor, conselheiro e orientador, promovendo boas práticas e apoiando o desenvolvimento profissional." },
+  q56: { correct: "✅ Correto! Os objetivos gerais do TAS no cuidado à puérpera são: otimizar a recuperação fisiológica e psicológica, promover a independência, facilitar a aprendizagem dos cuidados ao RN e promover vínculos afetivos.", wrong: "❌ Incorreto! Os objetivos do TAS são: otimizar a recuperação fisiológica e psicológica, promover a independência e autocuidado, facilitar a aprendizagem dos cuidados ao RN e promover vínculos afetivos familiares." },
+  q57: { correct: "✅ Correto! Os cuidados imediatos do TAS incluem: avaliação das perdas sanguíneas, avaliação da função urinária, lavagem vulvoperineal com antissético, aplicação de gelo na perineorrafia e colocação do bebé ao peito.", wrong: "❌ Incorreto! Os cuidados imediatos do TAS incluem: avaliação das perdas sanguíneas, lavagem vulvoperineal, aplicação de gelo na perineorrafia e colocação do bebé ao peito. Sutura e algaliação são procedimentos de enfermagem/médicos." },
+  q60: { correct: "✅ Correto! Os sinais que podem anteceder o parto incluem: contrações de Braxton-Hicks, descida da apresentação fetal, aumento da leucorreia, aumento da frequência urinária e saída do rolhão mucoso.", wrong: "❌ Incorreto! A afirmação é verdadeira. Saída do rolhão mucoso, contrações de Braxton-Hicks e aumento da frequência urinária são sinais de que o parto se aproxima." },
+  q61: { correct: "✅ Correto! A análise de urina com fita-teste avalia parâmetros urinários e não tem qualquer utilidade na avaliação da posição do feto. Os métodos corretos são: Manobras de Leopold, toque vaginal, auscultação cardíaca fetal e ecografia.", wrong: "❌ Incorreto! A análise de urina NÃO serve para avaliar a posição do feto. Os métodos corretos são: Manobras de Leopold, toque vaginal, auscultação cardíaca fetal e ecografia." },
+  q62: { correct: "✅ Correto! A involução uterina dura 4 a 5 semanas. O peso do útero reduz 50% na primeira semana e após 4 semanas o útero retorna ao tamanho normal.", wrong: "❌ Incorreto! A afirmação é verdadeira: a involução uterina completa-se em 4-5 semanas, com redução de 50% do peso uterino logo na primeira semana." },
+  q63: { correct: "✅ Correto! Um parto normal tem: início espontâneo, baixo risco, posição cefálica, entre as 37-42 semanas completas de gestação, e mãe e bebé em boa condição após o parto.", wrong: "❌ Incorreto! Os critérios do parto normal são: início espontâneo, baixo risco, posição cefálica, entre 37-42 semanas e boa condição da mãe e bebé após o parto." },
+  q64: { correct: "✅ Correto! Hemorragia ante-parto, desproporção feto-pélvis e placenta prévia total são indicações MATERNAS para cesariana. A placenta prévia total é mesmo considerada indicação absoluta.", wrong: "❌ Incorreto! A afirmação é verdadeira. Hemorragia ante-parto, desproporção feto-pélvis e placenta prévia total (indicação absoluta) são indicações maternas para cesariana." },
+  q65: { correct: "✅ Correto! O prolapso do cordão umbilical é uma indicação FETAL para cesariana. A doença hipertensiva e a neoplasia cervical são indicações maternas; o abruptio placentar também é indicação materna.", wrong: "❌ Incorreto! O prolapso do cordão umbilical é uma indicação FETAL. A doença hipertensiva, a neoplasia cervical e o abruptio placentar são indicações MATERNAS para cesariana." },
+  q66: { correct: "✅ Correto! O puerpério divide-se em: imediato (primeiras 24h), precoce (até ao final da 1ª semana) e tardio (até ao final da 6ª semana).", wrong: "❌ Incorreto! A afirmação é verdadeira: o puerpério divide-se em imediato (primeiras 24h), precoce (até ao final da 1ª semana) e tardio (até ao final da 6ª semana)." },
+  q67: { correct: "✅ Correto! O puerpério pode ser um período de desorganização interna, rutura de vínculos e de papéis, podendo resultar em depressão puerperal. É o período em que a autoconfiança da mulher se encontra mais em crise.", wrong: "❌ Incorreto! A afirmação é verdadeira. O puerpério, apesar de poder ser uma experiência enriquecedora, pode também causar desorganização interna e depressão puerperal." },
+  q68: { correct: "✅ Correto! O técnico de saúde deve ver a mulher como um todo — não apenas uma máquina biológica — prestando cuidados físicos e emocionais, ouvindo-a ativamente e mostrando que não está sozinha.", wrong: "❌ Incorreto! O manual defende que o técnico de saúde deve ver a mulher como um todo, prestando cuidados físicos e emocionais, ouvindo-a ativamente e mostrando que não está sozinha." },
+  q69: { correct: "✅ Correto! Os cuidados com as mamas incluem: higiene com água e sabão pH neutro, evitar estimulação do mamilo, soutien ajustado e discos de proteção para manter os mamilos secos e prevenir fissuras.", wrong: "❌ Incorreto! A afirmação é verdadeira: higiene com pH neutro, evitar estimulação do mamilo, soutien ajustado com discos de proteção para manter os mamilos secos." },
+  q70: { correct: "✅ Correto! A mulher que amamenta necessita de 2600 Kcal diárias, repartidas por 6 refeições, incluindo proteínas, hidratos de absorção lenta, gorduras, fibras vegetais e fruta.", wrong: "❌ Incorreto! As necessidades calóricas da mulher que amamenta são de 2600 Kcal/dia, distribuídas por 6 refeições com uma dieta diversificada e equilibrada." },
+  q71: { correct: "✅ Correto! A lavagem perineal com água corrente após cada micção e dejeção é essencial. Pode usar-se Clorohexidina quando necessário, exceto em caso de alergia conhecida.", wrong: "❌ Incorreto! A afirmação é verdadeira: lavar o períneo com água corrente após micção e dejeção, podendo usar-se Clorohexidina quando necessário (exceto se houver alergia)." },
+  q72: { correct: "✅ Correto! Os sinais de boa pega são: queixo do bebé a tocar na mama, boca bem aberta com lábios virados para fora, e mais aréola visível acima da boca do bebé do que abaixo.", wrong: "❌ Incorreto! Uma boa pega caracteriza-se por: queixo do bebé a tocar na mama, boca bem aberta com lábios virados para fora, e mais aréola visível acima da boca do que abaixo." },
+  q74: { correct: "✅ Correto! A involução uterina dura ~10 dias. Durante a amamentação, o reflexo de sucção estimula a secreção de occitocina, tornando as contrações uterinas mais intensas durante as mamadas.", wrong: "❌ Incorreto! A afirmação é verdadeira: a sucção do bebé estimula a secreção de occitocina, tornando as contrações uterinas mais intensas durante a amamentação." },
+  q75: { correct: "✅ Correto! Após cesariana: manter higiene da cicatriz, evitar esforços, apoiar a sutura ao tossir/espirrar, massajar a cicatriz com creme após retirar os pontos.", wrong: "❌ Incorreto! Os cuidados corretos incluem: higiene da cicatriz, evitar esforços, apoiar a sutura ao tossir e massajar a área após retirar os pontos. Fazer esforços precoces ou usar cinta apertada são contraindicados." },
+  q76: { correct: "✅ Correto! A incontinência urinária pós-parto é habitualmente passageira (3-4 meses) e pode ser tratada com exercícios de Kegel para reeducação muscular do pavimento pélvico.", wrong: "❌ Incorreto! A afirmação é verdadeira: a incontinência urinária pós-parto é geralmente passageira e os exercícios de Kegel são o tratamento recomendado." },
+  q77: { correct: "✅ Correto! O tratamento das hemorroidas inclui: gelo indireto durante 15 minutos várias vezes ao dia, alternância de água fria e morna, posições de conforto e manutenção da função intestinal regular.", wrong: "❌ Incorreto! O tratamento correto inclui gelo INDIRETO (nunca direto), alternância de água fria e morna, posições de conforto e manutenção da função intestinal regular." },
+  q78: { correct: "✅ Correto! Os edemas dos MI podem persistir até 3 semanas. As medidas recomendadas são: elevar as pernas durante o repouso e amamentação, fazer pequenas caminhadas e passar água fria nas pernas durante o duche.", wrong: "❌ Incorreto! A afirmação é verdadeira: os edemas pós-parto podem durar até 3 semanas e são aliviados com elevação das pernas, caminhadas e água fria no duche." },
+  q80: { correct: "✅ Correto! Oferecer líquidos orais, dar liberdade na seleção da posição e prevenir hipotermia do bebé são tarefas autónomas do TAS durante o trabalho de parto e pós-parto imediato.", wrong: "❌ Incorreto! A afirmação é verdadeira: estas são tarefas que o TAS pode desempenhar com autonomia, sob orientação geral do enfermeiro." },
+  q81: { correct: "✅ Correto! Os cuidados imediatos do TAS no pós-parto incluem: avaliação das perdas sanguíneas, estimulação da micção espontânea, lavagem vulvoperineal com antissético, aplicação de gelo na perineorrafia e colocação do bebé ao peito.", wrong: "❌ Incorreto! Os cuidados imediatos do TAS são: avaliação das perdas, estimulação da micção, lavagem vulvoperineal, gelo na perineorrafia e bebé ao peito. Prescrever, suturar ou algaliar não são competências do TAS." },
+  q82: { correct: "✅ Correto! Esterilizar o corte do cordão e realizar precocemente o contacto pele a pele, apoiando o início da amamentação dentro de 1 hora, são tarefas autónomas do TAS após o nascimento.", wrong: "❌ Incorreto! A afirmação é verdadeira: o TAS deve esterilizar o corte do cordão e promover o contacto pele a pele precoce, apoiando o início da amamentação dentro da primeira hora pós-parto." },
+  q83: { correct: "✅ Correto! Os fatores fetais que contribuem para o aumento da contratilidade uterina são: occitocina secretada pela hipófise fetal, cortisol pelas glândulas adrenais fetais e prostaglandinas pelas membranas fetais.", wrong: "❌ Incorreto! Os fatores de origem FETAL são: occitocina (hipófise fetal), cortisol (adrenais fetais) e prostaglandinas (membranas fetais). Estrogénios e progesterona são fatores maternos/placentários." },
+  q84: { correct: "✅ Correto! A distensão da musculatura uterina pelos movimentos fetais e a distensão/irritação do colo uterino (que gera reflexos neurogénicos e transmissão miogénica) são os dois fatores mecânicos que aumentam a contratilidade uterina.", wrong: "❌ Incorreto! A afirmação é verdadeira: a distensão uterina pelos movimentos fetais e a irritação do colo são os dois principais fatores mecânicos que aumentam a contratilidade do útero." },
+  q85: { correct: "✅ Correto! Durante as primeiras 2 horas pós-parto recomenda-se repouso absoluto no leito com membros inferiores estendidos e pernas cruzadas, para promover o repouso uterino e a hemostase da ferida placentar.", wrong: "❌ Incorreto! A afirmação é verdadeira: nas primeiras 2 horas, a puérpera deve ficar em repouso absoluto no leito com MI estendidos e pernas cruzadas, para favorecer a hemostase da ferida placentar." },
+  q86: { correct: "✅ Correto! A eliminação vesical ocorre normalmente nas primeiras 8 horas pós-parto. Em caso de retenção, devem aplicar-se medidas facilitadoras da micção espontânea, recorrendo à algaliação apenas se nenhuma resultar.", wrong: "❌ Incorreto! A afirmação é verdadeira: a micção espontânea deve ocorrer nas primeiras 8 horas. A algaliação é o último recurso, quando todas as medidas facilitadoras falham." },
+  q87: { correct: "✅ Correto! A cinta deve ser colocada abaixo do umbigo para conforto inicial. O uso prolongado pode dificultar a recuperação pós-parto e comprometer a localização normal dos órgãos pélvicos da mulher.", wrong: "❌ Incorreto! A cinta deve ser colocada ABAIXO do umbigo. O uso prolongado e incorreto pode dificultar a recuperação e comprometer a localização normal dos órgãos pélvicos." },
+  q88: { correct: "✅ Correto! As tarefas 9.1 são executadas pelo TAS sob supervisão direta do enfermeiro (ex.: cooperar no tratamento de complicações). As tarefas 9.2 são desempenhadas pelo TAS com autonomia (ex.: acompanhar o bem-estar, oferecer líquidos, promover pele a pele).", wrong: "❌ Incorreto! A distinção é: 9.1 = tarefas que requerem supervisão direta do enfermeiro; 9.2 = tarefas que o TAS pode executar com autonomia sob orientação geral." },
+};
+
+const autoGradedQ = Object.keys(answers);
+let answered = {};
+let correct = 0;
+let wrong = 0;
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ answered, correct, wrong })); } catch(e) {}
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  restartQuiz();
+}
+
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    answered = data.answered || {};
+    correct = data.correct || 0;
+    wrong = data.wrong || 0;
+
+    Object.keys(answered).forEach(qId => {
+      const card = document.getElementById(qId);
+      if (!card) return;
+      const state = answered[qId];
+      const fbBox = document.getElementById(qId + '-fb');
+
+      if (answers[qId] === 'true' || answers[qId] === 'false') {
+        const btns = card.querySelectorAll('.tf-btn');
+        btns.forEach(b => b.disabled = true);
+        if (state === 'correct') {
+          const correctVal = answers[qId];
+          btns.forEach(b => {
+            const isTrue = b.onclick.toString().includes("'true'");
+            if ((correctVal === 'true' && isTrue) || (correctVal === 'false' && !isTrue)) b.classList.add('selected-correct');
+          });
+          card.classList.add('answered-correct');
+          if (fbBox) { fbBox.style.display = 'block'; fbBox.className = 'feedback-box correct'; fbBox.innerHTML = `<div class="feedback-title">🎉 Correto!</div><div class="feedback-text">${explanations[qId].correct}</div>`; }
+        } else {
+          const correctVal = answers[qId];
+          btns.forEach(b => {
+            const isTrue = b.onclick.toString().includes("'true'");
+            if ((correctVal === 'true' && isTrue) || (correctVal === 'false' && !isTrue)) b.classList.add('show-correct');
+          });
+          card.classList.add('answered-wrong');
+          if (fbBox) { fbBox.style.display = 'block'; fbBox.className = 'feedback-box wrong'; fbBox.innerHTML = `<div class="feedback-title">❌ Incorreto!</div><div class="feedback-text">${explanations[qId].wrong}</div>`; }
+        }
+      } else {
+        const allBtns = card.querySelectorAll('.mc-option');
+        allBtns.forEach(b => b.disabled = true);
+        if (state === 'correct') {
+          allBtns.forEach(b => { if (b.dataset.opt === answers[qId]) b.classList.add('selected-correct'); });
+          card.classList.add('answered-correct');
+          if (fbBox) { fbBox.style.display = 'block'; fbBox.className = 'feedback-box correct'; fbBox.innerHTML = `<div class="feedback-title">🎉 Correto!</div><div class="feedback-text">${explanations[qId].correct}</div>`; }
+        } else {
+          allBtns.forEach(b => { if (b.dataset.opt === answers[qId]) b.classList.add('show-correct'); });
+          card.classList.add('answered-wrong');
+          if (fbBox) { fbBox.style.display = 'block'; fbBox.className = 'feedback-box wrong'; fbBox.innerHTML = `<div class="feedback-title">❌ Incorreto!</div><div class="feedback-text">${explanations[qId].wrong}</div>`; }
+        }
+      }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+
+document.getElementById('totalQ').textContent = autoGradedQ.length;
+restoreProgress();
+
+function checkTF(btn, qId, chosen) {
+  if (answered[qId]) return;
+  const card = document.getElementById(qId);
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.disabled = true);
+  const isCorrect = chosen === answers[qId];
+  const fbBox = document.getElementById(qId + '-fb');
+  fbBox.style.display = 'block';
+
+  if (isCorrect) {
+    btn.classList.add('selected-correct');
+    fbBox.className = 'feedback-box correct';
+    fbBox.innerHTML = `<div class="feedback-title">🎉 Correto!</div><div class="feedback-text">${explanations[qId].correct}</div>`;
+    card.classList.add('answered-correct');
+    correct++;
+    answered[qId] = 'correct';
+  } else {
+    btn.classList.add('selected-wrong');
+    fbBox.className = 'feedback-box wrong';
+    btns.forEach(b => {
+      const val = b.onclick.toString().includes("'true'") ? 'true' : 'false';
+      if (val === answers[qId]) b.classList.add('show-correct');
+    });
+    const msg = explanations[qId].wrong || explanations[qId].correct;
+    fbBox.innerHTML = `<div class="feedback-title">❌ Incorreto!</div><div class="feedback-text">${msg}</div>`;
+    card.classList.add('answered-wrong');
+    wrong++;
+    answered[qId] = 'wrong';
+  }
+  saveProgress();
+  updateProgress();
+}
+
+function checkMC(btn, qId, chosen) {
+  if (answered[qId]) return;
+  const card = document.getElementById(qId);
+  const allBtns = card.querySelectorAll('.mc-option');
+  allBtns.forEach(b => b.disabled = true);
+  const isCorrect = chosen === answers[qId];
+  const fbBox = document.getElementById(qId + '-fb');
+  fbBox.style.display = 'block';
+
+  if (isCorrect) {
+    btn.classList.add('selected-correct');
+    fbBox.className = 'feedback-box correct';
+    fbBox.innerHTML = `<div class="feedback-title">🎉 Correto!</div><div class="feedback-text">${explanations[qId].correct}</div>`;
+    card.classList.add('answered-correct');
+    correct++;
+    answered[qId] = 'correct';
+  } else {
+    btn.classList.add('selected-wrong');
+    allBtns.forEach(b => { if (b.dataset.opt === answers[qId]) b.classList.add('show-correct'); });
+    const msg = explanations[qId].wrong || explanations[qId].correct;
+    fbBox.className = 'feedback-box wrong';
+    fbBox.innerHTML = `<div class="feedback-title">❌ Incorreto!</div><div class="feedback-text">${msg}</div>`;
+    card.classList.add('answered-wrong');
+    wrong++;
+    answered[qId] = 'wrong';
+  }
+  saveProgress();
+  updateProgress();
+}
+
+function showModelAnswer(qId) {
+  const modelDiv = document.getElementById(qId + '-model');
+  modelDiv.style.display = modelDiv.style.display === 'block' ? 'none' : 'block';
+}
+
+function updateProgress() {
+  const total = autoGradedQ.length;
+  const answeredCount = Object.keys(answered).length;
+  const pct = Math.round((answeredCount / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressScore').innerHTML = `${answeredCount}/<span id="totalQ">${total}</span> respondidas`;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function showFinalResults() {
+  const total = autoGradedQ.length;
+  const score = Math.round((correct / total) * 20 * 10) / 10;
+  const pct = Math.round((correct / total) * 100);
+
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-total').textContent = total;
+  document.getElementById('res-pct').textContent = pct + '%';
+  document.getElementById('results-grade').textContent = score.toFixed(1);
+  document.getElementById('results-subtitle').textContent = 'valores (escala 0-20)';
+
+  let trophy = '🏆', message = '';
+  if (score >= 18) {
+    trophy = '🌟'; message = 'Excelente! Dominas muito bem os conteúdos da Parte 2 da UFCD 6578. Estás mais do que preparado/a para o teste!';
+  } else if (score >= 14) {
+    trophy = '🎉'; message = 'Muito bom! Tens uma boa compreensão dos temas. Revê as questões que erraste e estarás em ótima forma para o teste!';
+  } else if (score >= 10) {
+    trophy = '📚'; message = 'Suficiente, mas podes melhorar! Revê com atenção os módulos onde erraste mais. Mais um estudo focado e consegues!';
+  } else {
+    trophy = '💪'; message = 'Ainda há trabalho a fazer, mas não desanimes! Revê o manual, especialmente os temas de fisiologia do parto, lóquios e cuidados à puérpera, e tenta novamente!';
+  }
+
+  document.getElementById('results-trophy').textContent = trophy;
+  document.getElementById('result-message').textContent = message;
+
+  const section = document.getElementById('results-section');
+  section.style.display = 'block';
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function restartQuiz() {
+  answered = {};
+  correct = 0;
+  wrong = 0;
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  updateProgress();
+
+  document.querySelectorAll('.question-card').forEach(card => {
+    card.className = 'question-card';
+    card.querySelectorAll('.tf-btn').forEach(b => { b.disabled = false; b.className = 'tf-btn'; });
+    card.querySelectorAll('.mc-option').forEach(b => { b.disabled = false; b.className = 'mc-option'; });
+    card.querySelectorAll('.feedback-box').forEach(fb => { fb.style.display = 'none'; fb.className = 'feedback-box'; });
+    card.querySelectorAll('.model-answer').forEach(m => m.style.display = 'none');
+    card.querySelectorAll('.dev-textarea').forEach(t => t.value = '');
+  });
+
+  document.getElementById('results-section').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('back-to-top');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+</script>
+</body>
+</html>
